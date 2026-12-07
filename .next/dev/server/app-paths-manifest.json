@@ -1,0 +1,5 @@
+{
+  "/demo/[kind]/page": "app/demo/[kind]/page.js",
+  "/directory/page": "app/directory/page.js",
+  "/page": "app/page.js"
+}
