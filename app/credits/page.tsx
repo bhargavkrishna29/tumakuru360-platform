@@ -1,0 +1,23 @@
+import type { Metadata } from 'next';
+import { Footer, Header } from '../components/Chrome';
+import { photos } from '../photos';
+
+export const metadata: Metadata = { title: 'Photo credits', alternates: { canonical: '/credits/' } };
+
+export default function Credits() {
+  return (
+    <>
+      <Header />
+      <main className="wrap band tall credits">
+        <h1>Photo credits</h1>
+        <p>These photos come from Wikimedia Commons under the licences shown. We resized them, converted them to WebP and cropped some to fit. The adapted photos stay under the same licences.</p>
+        <ul>
+          {Object.entries(photos).map(([id, p]) => (
+            <li key={id}><a href={p.page}>{p.title}</a><span>{p.artist}, {p.licenceUrl ? <a href={p.licenceUrl}>{p.licence}</a> : p.licence}</span></li>
+          ))}
+        </ul>
+      </main>
+      <Footer />
+    </>
+  );
+}

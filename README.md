@@ -1,16 +1,30 @@
-# Tumakuru360: connected directory starter
+# Tumakuru360
 
-This keeps the branding, map-pin logo and Kannada copy from the existing Tumakuru360 landing page. It adds these connected routes:
+A static website that shows off Tumakuru's landmarks and sells website design to local businesses. Visitors open a block, use a complete sample site, and press **Get this website**.
 
-| Route | What you will see |
+| Route | What it is |
 | --- | --- |
-| `/` | Branded landing page with an **Explore the directory** button and category shortcuts |
-| `/directory/` | Search, category filters, a partial Kannada toggle and three demo cards |
-| `/demo/clinic/` | Sri Health Clinic sample site |
-| `/demo/restaurant/` | Namma Ruchi sample menu site |
-| `/demo/marriage-hall/` | Sri Lakshmi Convention Hall sample venue site |
+| `/` | Hero, landmark blocks, eight website blocks, how it works, enquiry |
+| `/places/<name>/` | One page per landmark, with directions |
+| `/directory/` | All designs with search and filters. `?category=restaurants` style links work |
+| `/demo/<kind>/` | Sample sites: restaurant, marriage-hall, clinic, silks, homestay, coaching, properties, salon |
+| `/credits/` | Photo credits, required by the photo licences |
 
-The demos are fictional, have no working bookings or payments, and request that search engines not index the preview pages. There are no accounts, tracking scripts or backend services.
+## Before you go live
+
+1. **Add your WhatsApp number** in `app/site.ts`. Until then the enquiry form is hidden and every contact button opens bhargavengineering.com.
+2. Ask a fluent reader to check the Kannada text.
+
+The home, landmark and design pages can be indexed by search engines. The sample sites cannot, because their businesses are made up. The site has no accounts, tracking or backend.
+
+## Where to edit
+
+| To change | Edit |
+| --- | --- |
+| WhatsApp, phone, company | `app/site.ts` |
+| Sample sites: text, prices, new business types | `app/designs.ts`; colours in `app/globals.css` (`.theme-...`); fonts in `app/fonts.ts` |
+| Landmarks | `app/places.ts` |
+| Photos and credits | `public/photos/` and `app/photos.ts` |
 
 ## 1. Run it on an iPad with GitHub Codespaces
 
@@ -24,7 +38,7 @@ npm ci
 npm run dev
 ```
 
-Open port **3000** in the **Ports** tab. Leave the port private. The home button and Healthcare, Restaurants, and Wedding halls tiles lead to the directory or a filtered view. Search for `ruchi` or `ನಮ್ಮ ರುಚಿ`; open each demo and try **Directory** and the logo links back. Local jobs and Properties are marked *Coming later*.
+Open port **3000** in the **Ports** tab. Leave the port private. Open each block, try the ಕನ್ನಡ button, and search the designs for `ruchi` or `ನಮ್ಮ ರುಚಿ`.
 
 ## 2. Build and test the Cloudflare version
 
@@ -48,7 +62,7 @@ npm run deploy:preview
 
 If interactive login cannot return to your Codespace, create a Cloudflare API token using the **Edit Cloudflare Workers** template, scoped to your account. Save it as a GitHub Codespaces secret named `CLOUDFLARE_API_TOKEN` and restart the Codespace; set `CLOUDFLARE_ACCOUNT_ID` as a second Codespaces secret if needed. Skip `wrangler login` in token mode and run the remaining commands. Never commit or paste the token into chat. Verify the Cloudflare account and check that `tumakuru360-directory-preview` is available or yours before deploying; choose a different name in `wrangler.jsonc` if needed.
 
-Open the `workers.dev` URL Wrangler prints and run the same checks. This URL is public to anyone who can reach it, even with noindex; keep real data out. The package does not configure any production domain on the preview Worker.
+Open the `workers.dev` URL Wrangler prints and run the same checks. This URL is public to anyone who can reach it; keep real data out. The package does not configure any production domain on the preview Worker.
 
 ## 4. Go live only when you're happy with the preview
 
@@ -62,8 +76,6 @@ npx wrangler versions upload --name "$LIVE_WORKER" --keep-vars --message "Tumaku
 ```
 
 3. In the **existing** Worker's **Deployments** tab, find the uploaded version by its ID or message and create a deployment sending **100%** of traffic to it. Do not remove or re-add the custom domains. No Dynadot nameserver changes are part of this release.
-4. Verify `https://tumakuru360.in/`, `/directory/` and all demo URLs. Check `www` too if it was configured before. If you see a problem, use **Deployments → Rollback** on the previous deployment.
+4. Verify `https://tumakuru360.in/`, `/directory/`, a landmark page and all demo URLs. Check `www` too if it was configured before. If you see a problem, use **Deployments → Rollback** on the previous deployment.
 
 Cloudflare references: [Static assets](https://developers.cloudflare.com/workers/static-assets/get-started/), [Wrangler versions commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/#versions), [Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/).
-
-Source: `app/landing-template.ts` and `app/landing.css` for the landing page; `app/directory/page.tsx` for directory controls; `app/data.ts` and `app/demo/[kind]/page.tsx` for demos.
