@@ -2,16 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { inCategory } from './businesses';
 import { categories } from './categories';
-import { ContactOwner, Footer, Header } from './components/Chrome';
+import { ContactOwner, Footer, Header, ReachUs } from './components/Chrome';
 import { Photo } from './components/Photo';
 import { T } from './components/T';
 import { places } from './places';
-import { site } from './site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const steps = [
-  { en: 'Email us', kn: 'ಇಮೇಲ್ ಮಾಡಿ', textEn: 'Send your business name, phone number, prices and a few photos.', textKn: 'ಹೆಸರು, ಫೋನ್, ಬೆಲೆ ಮತ್ತು ಕೆಲವು ಚಿತ್ರಗಳನ್ನು ಕಳುಹಿಸಿ.' },
+  { en: 'Send your details', kn: 'ವಿವರ ಕಳುಹಿಸಿ', textEn: 'Business name, phone number, prices and a few photos.', textKn: 'ಹೆಸರು, ಫೋನ್, ಬೆಲೆ ಮತ್ತು ಕೆಲವು ಚಿತ್ರಗಳನ್ನು ಕಳುಹಿಸಿ.' },
   { en: 'We make your page', kn: 'ನಾವು ಪುಟ ಮಾಡುತ್ತೇವೆ', textEn: 'With your timings, map and a button that reaches you directly.', textKn: 'ಸಮಯ, ನಕ್ಷೆ ಮತ್ತು ನಿಮ್ಮನ್ನು ನೇರವಾಗಿ ತಲುಪುವ ಬಟನ್‌ನೊಂದಿಗೆ.' },
   { en: 'You approve, it goes live', kn: 'ಒಪ್ಪಿದ ಮೇಲೆ ಪ್ರಕಟ', textEn: 'Share your own link on WhatsApp, visiting cards and your shop board.', textKn: 'ನಿಮ್ಮ ಲಿಂಕ್ ಅನ್ನು ವಾಟ್ಸ್‌ಆ್ಯಪ್, ಕಾರ್ಡ್ ಮತ್ತು ಅಂಗಡಿ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.' },
 ];
@@ -81,7 +80,7 @@ export default function Home() {
             <div className="sell">
               <div>
                 <h2><T en="Host your business here" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿರಲಿ" /></h2>
-                <p><T en={<>Get your own page and your own link, like <Link className="url" href="/restaurants/ruchi-restaurant/">{site.domain}/restaurants/ruchi-restaurant</Link></>} kn={<>ನಿಮ್ಮದೇ ಪುಟ, ನಿಮ್ಮದೇ ಲಿಂಕ್. ಉದಾಹರಣೆಗೆ <Link className="url" href="/restaurants/ruchi-restaurant/">{site.domain}/restaurants/ruchi-restaurant</Link></>} /></p>
+                <p><ReachUs /></p>
               </div>
               <ContactOwner />
             </div>

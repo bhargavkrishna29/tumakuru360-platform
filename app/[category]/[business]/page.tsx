@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { businesses, type Block, type Business } from '../../businesses';
 import { categories } from '../../categories';
-import { ContactOwner } from '../../components/Chrome';
+import { ContactOwner, ReachUs } from '../../components/Chrome';
 import { Photo } from '../../components/Photo';
 import { T } from '../../components/T';
 import { site, whatsappHref } from '../../site';
@@ -159,7 +159,7 @@ export default async function BusinessPage({ params }: Props) {
         <div className="wrap sell">
           <div>
             <h2><T en="Want a page like this?" kn="ನಿಮಗೂ ಇಂಥ ಪುಟ ಬೇಕೇ?" /></h2>
-            <p><T en={<>Your business can live at <span className="url">{site.domain}/{c.slug}/your-name</span></>} kn={<>ನಿಮ್ಮ ವ್ಯಾಪಾರದ ವಿಳಾಸ: <span className="url">{site.domain}/{c.slug}/your-name</span></>} /></p>
+            <p><ReachUs /></p>
           </div>
           <ContactOwner category={c.label} />
         </div>

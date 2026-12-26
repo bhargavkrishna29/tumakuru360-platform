@@ -32,6 +32,13 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
   );
 }
 
+/** "Email us", or "Email or WhatsApp us" once a WhatsApp number is set in site.ts. */
+export function ReachUs() {
+  return site.whatsapp
+    ? <T en="Email or WhatsApp us your business details. We’ll do the rest." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರದ ವಿವರಗಳನ್ನು ಇಮೇಲ್ ಅಥವಾ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ. ಉಳಿದದ್ದು ನಮ್ಮ ಕೆಲಸ." />
+    : <T en="Email us your business details. We’ll do the rest." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರದ ವಿವರಗಳನ್ನು ಇಮೇಲ್ ಮಾಡಿ. ಉಳಿದದ್ದು ನಮ್ಮ ಕೆಲಸ." />;
+}
+
 /** Ways to reach the site owner about getting listed. The address is also shown as text, for visitors without a mail app. */
 export function ContactOwner({ category = '' }: { category?: string }) {
   return (

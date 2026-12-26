@@ -6,7 +6,7 @@ import { categories } from '../categories';
 import { BusinessTile } from '../components/BusinessTile';
 import { ContactOwner, Footer, Header } from '../components/Chrome';
 import { T } from '../components/T';
-import { listingMail, site } from '../site';
+import { listingMail } from '../site';
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -45,7 +45,6 @@ export default async function CategoryPage({ params }: Props) {
               {list.map((b) => <BusinessTile b={b} key={b.slug} />)}
               <a className="spot" href={listingMail(c.label)}>
                 <strong><T en={`Your ${c.one} here`} kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿ" /></strong>
-                <span className="spot-url">{site.domain}/{c.slug}/<b>your-name</b></span>
                 <span className="go"><T en="Email us to list it" kn="ಸೇರಿಸಲು ಇಮೇಲ್ ಮಾಡಿ" /> <span aria-hidden="true">→</span></span>
               </a>
             </div>

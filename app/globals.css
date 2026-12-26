@@ -100,8 +100,6 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
 .tile:hover .go, .spot:hover .go { text-decoration: underline; text-underline-offset: 4px; }
 .spot { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 260px; padding: 28px 24px; border: 2px dashed #5f7f79; border-radius: 8px; }
 .spot strong { font-size: 28px; font-weight: 700; font-stretch: 88%; line-height: 1.15; }
-.spot-url { color: var(--grey); overflow-wrap: anywhere; }
-.spot-url b { color: var(--ink); }
 .spot .go { color: #0a6a5b; font-weight: 650; }
 
 .finder { display: grid; gap: 16px; margin-bottom: 32px; }
@@ -129,8 +127,7 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
 .sell p { max-width: 56ch; margin-top: 14px; }
 .sell .actions { margin-top: 0; }
 .sell .address { margin-top: 12px; }
-.address a, a.url { text-decoration: underline; text-underline-offset: 4px; }
-.url { font-weight: 650; overflow-wrap: anywhere; }
+.address a { text-decoration: underline; text-underline-offset: 4px; }
 .navy .steps { padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid #ffffff40; }
 .navy .steps p { color: #c6d4e0; }
 .navy .steps li::before { color: var(--mint); }
