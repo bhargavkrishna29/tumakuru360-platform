@@ -1,0 +1,3 @@
+/resturants/* /restaurants/:splat 301
+/car-rental/* /car-rentals/:splat 301
+/marriage-hall/* /marriage-halls/:splat 301

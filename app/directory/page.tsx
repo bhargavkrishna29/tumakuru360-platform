@@ -1,6 +1,30 @@
-'use client';
-import {useEffect,useState} from 'react';
-import Link from 'next/link';
-import {demos} from '../data';
-const categoryFromUrl: Record<string, string> = { healthcare: 'Healthcare', restaurants: 'Restaurants', 'marriage-halls': 'Marriage halls' };
-export default function Directory(){const [query,setQuery]=useState('');const [category,setCategory]=useState('All');const [kn,setKn]=useState(false);useEffect(()=>{const key=new URLSearchParams(location.search).get('category');if(key&&Object.prototype.hasOwnProperty.call(categoryFromUrl,key))setCategory(categoryFromUrl[key]);},[]);const shown=demos.filter(d=>(category==='All'||d.label===category)&&[d.name,d.label,d.description,d.kannada].join(' ').toLowerCase().includes(query.trim().toLowerCase()));return <><header className="nav"><a href="/" className="brand" aria-label="Tumakuru360 home">Tumakuru<span>360</span></a><button className="language" onClick={()=>setKn(!kn)} aria-pressed={kn}>{kn?'English':'ಕನ್ನಡ'}</button></header><main><section className="hero"><div className="wrap"><p className="eyebrow">TUMAKURU • KARNATAKA • INDIA</p><p className="kannada" lang="kn">ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ.</p><h1>{kn?'ನಮ್ಮ ತುಮಕೂರನ್ನು ಅನ್ವೇಷಿಸಿ':'Your city. Everything connected.'}</h1><p>{kn?'ಸ್ಥಳೀಯ ವ್ಯಾಪಾರ ಮತ್ತು ಸೇವೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.':'Discover local businesses, services and opportunities — all in one place.'}</p><label className="search"><span aria-hidden="true">⌕</span><input aria-label="Search sample businesses" placeholder={kn?'ವ್ಯಾಪಾರಗಳನ್ನು ಹುಡುಕಿ':'Search clinics, restaurants, venues…'} value={query} onChange={e=>setQuery(e.target.value)}/></label><p className="small">Development preview · fictional demo businesses</p></div></section><section className="wrap section"><div className="sectionhead"><div><p className="eyebrow">EXPLORE</p><h2>{kn?'ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಗಳು':'Discover local businesses'}</h2></div><span className="small">{shown.length} demo listings</span></div><div className="filters" aria-label="Categories">{['All',...demos.map(d=>d.label)].map(c=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)} aria-pressed={category===c}>{c}</button>)}</div><div className="cards">{shown.map(d=><Link className="listing" href={`/demo/${d.kind}/`} key={d.kind}><div className={`art ${d.theme}`}><span aria-hidden="true">{d.icon}</span><small>{d.label}</small></div><div className="listingbody"><p className="small">DEMO · {d.label}</p><h3>{d.name}</h3><p>{d.description}</p><strong>Explore sample website →</strong></div></Link>)}</div>{!shown.length&&<p role="status">No matching demo listings. Try a different search.</p>}</section><section className="wrap callout"><p className="eyebrow">FOR LOCAL BUSINESSES</p><h2>Grow with Tumakuru360.</h2><p>Professional websites, digital menus and simple booking tools. More features are on the way.</p></section></main><footer>© 2026 Tumakuru360 · Powered by Bhargav Engineering · Development preview</footer></>}
+import type { Metadata } from 'next';
+import { businesses } from '../businesses';
+import { Footer, Header } from '../components/Chrome';
+import { T } from '../components/T';
+import { Finder } from './Finder';
+
+export const metadata: Metadata = {
+  title: 'All businesses in Tumakuru',
+  description: 'Search restaurants, marriage halls, builders, car rentals, clinics and more in Tumakuru.',
+  alternates: { canonical: '/directory/' },
+  robots: { index: businesses.some((b) => !b.sample), follow: true },
+};
+
+export default function Directory() {
+  return (
+    <>
+      <Header />
+      <main className="tint band tall">
+        <div className="wrap">
+          <div className="lead">
+            <h1><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></h1>
+            <p><T en="Search by name or by what you need. Pages marked Sample are made up, to show what a listing looks like." kn="ಹೆಸರು ಅಥವಾ ಬೇಕಾದ ಸೇವೆ ಹುಡುಕಿ. ‘ಮಾದರಿ’ ಎಂದಿರುವ ಪುಟಗಳು ಕಾಲ್ಪನಿಕ." /></p>
+          </div>
+          <Finder />
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

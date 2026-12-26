@@ -1,16 +1,40 @@
-# Tumakuru360: connected directory starter
+# Tumakuru360
 
-This keeps the branding, map-pin logo and Kannada copy from the existing Tumakuru360 landing page. It adds these connected routes:
+A static city directory for Tumakuru. Visitors pick a category block, see the businesses in it, and open a business's own page. Business owners email you to get listed.
 
-| Route | What you will see |
+| Route | What it is |
 | --- | --- |
-| `/` | Branded landing page with an **Explore the directory** button and category shortcuts |
-| `/directory/` | Search, category filters, a partial Kannada toggle and three demo cards |
-| `/demo/clinic/` | Sri Health Clinic sample site |
-| `/demo/restaurant/` | Namma Ruchi sample menu site |
-| `/demo/marriage-hall/` | Sri Lakshmi Convention Hall sample venue site |
+| `/` | Hero, landmark blocks, category blocks, "Host your business here" |
+| `/restaurants/` | One page per category (12 of them) |
+| `/restaurants/ruchi-restaurant/` | One page per business |
+| `/directory/` | Search across every business |
+| `/places/<name>/` | One page per landmark |
+| `/credits/` | Photo credits, required by the photo licences |
 
-The demos are fictional, have no working bookings or payments, and request that search engines not index the preview pages. There are no accounts, tracking scripts or backend services.
+Misspellings such as `/resturants/...` redirect to the right page (`public/_redirects`).
+
+## Before you go live
+
+1. **Replace the test email** in `app/site.ts`. Anyone can read a Mailinator inbox. You can add a WhatsApp number in the same file.
+2. Ask a fluent reader to check the Kannada text.
+3. Replace sample businesses with real ones as they sign up.
+
+## Add a real business
+
+1. In `app/businesses.ts`, copy the sample closest to it.
+2. Change `slug` (this becomes its web address), name, text, prices, hours and `address`.
+3. Add `whatsapp: '919812345678'` or `phone: '+91 98123 45678'`. The buttons then contact the owner directly.
+4. **Delete the `sample: true` line.** This removes the Sample label and lets Google index the page and its category.
+5. For its own photo, put `myphoto-640.webp` and `myphoto-1280.webp` in `public/photos/` and add an entry in `app/photos.ts`.
+
+New category: add a line in `app/categories.ts`. It needs a photo that is already in `app/photos.ts`.
+
+## Other edits
+
+| To change | Edit |
+| --- | --- |
+| Colours of business pages | `.theme-...` in `app/globals.css`; fonts in `app/fonts.ts` |
+| Landmarks | `app/places.ts` |
 
 ## 1. Run it on an iPad with GitHub Codespaces
 
@@ -24,7 +48,7 @@ npm ci
 npm run dev
 ```
 
-Open port **3000** in the **Ports** tab. Leave the port private. The home button and Healthcare, Restaurants, and Wedding halls tiles lead to the directory or a filtered view. Search for `ruchi` or `ನಮ್ಮ ರುಚಿ`; open each demo and try **Directory** and the logo links back. Local jobs and Properties are marked *Coming later*.
+Open port **3000** in the **Ports** tab. Leave the port private. Open each block, try the ಕನ್ನಡ button, and search the directory for `ruchi` or `ರುಚಿ`.
 
 ## 2. Build and test the Cloudflare version
 
@@ -35,7 +59,7 @@ npm run build
 npm run preview
 ```
 
-Open private forwarded port **8787**. The production files are in `out/`. Check the landing, directory, direct links to each demo (including after a refresh), and a nonexistent URL. Stop local preview with Ctrl+C before deploying. Commit the source and `package-lock.json`, not `out/`, `.next/`, or the ZIP.
+Open private forwarded port **8787**. The production files are in `out/`. Check the home page, directory, direct links to a few businesses (including after a refresh), and a nonexistent URL. Stop local preview with Ctrl+C before deploying. Commit the source and `package-lock.json`, not `out/`, `.next/`, or the ZIP.
 
 ## 3. Deploy a separate Cloudflare Workers preview
 
@@ -48,7 +72,7 @@ npm run deploy:preview
 
 If interactive login cannot return to your Codespace, create a Cloudflare API token using the **Edit Cloudflare Workers** template, scoped to your account. Save it as a GitHub Codespaces secret named `CLOUDFLARE_API_TOKEN` and restart the Codespace; set `CLOUDFLARE_ACCOUNT_ID` as a second Codespaces secret if needed. Skip `wrangler login` in token mode and run the remaining commands. Never commit or paste the token into chat. Verify the Cloudflare account and check that `tumakuru360-directory-preview` is available or yours before deploying; choose a different name in `wrangler.jsonc` if needed.
 
-Open the `workers.dev` URL Wrangler prints and run the same checks. This URL is public to anyone who can reach it, even with noindex; keep real data out. The package does not configure any production domain on the preview Worker.
+Open the `workers.dev` URL Wrangler prints and run the same checks. This URL is public to anyone who can reach it; keep real data out. The package does not configure any production domain on the preview Worker.
 
 ## 4. Go live only when you're happy with the preview
 
@@ -62,8 +86,6 @@ npx wrangler versions upload --name "$LIVE_WORKER" --keep-vars --message "Tumaku
 ```
 
 3. In the **existing** Worker's **Deployments** tab, find the uploaded version by its ID or message and create a deployment sending **100%** of traffic to it. Do not remove or re-add the custom domains. No Dynadot nameserver changes are part of this release.
-4. Verify `https://tumakuru360.in/`, `/directory/` and all demo URLs. Check `www` too if it was configured before. If you see a problem, use **Deployments → Rollback** on the previous deployment.
+4. Verify `https://tumakuru360.in/`, `/directory/`, a landmark page, a category and a business page. Check `www` too if it was configured before. If you see a problem, use **Deployments → Rollback** on the previous deployment.
 
 Cloudflare references: [Static assets](https://developers.cloudflare.com/workers/static-assets/get-started/), [Wrangler versions commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/#versions), [Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/).
-
-Source: `app/landing-template.ts` and `app/landing.css` for the landing page; `app/directory/page.tsx` for directory controls; `app/data.ts` and `app/demo/[kind]/page.tsx` for demos.
