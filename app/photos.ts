@@ -239,6 +239,184 @@ export const photos = {
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Beauty_salon_20211024_171434.jpg"
+  },
+  "innova": {
+    "alt": "White Toyota Innova Crysta parked beside a lawn",
+    "w": 1920,
+    "h": 1252,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Toyota Innova Crysta 2.4 Z front right",
+    "artist": "Premnath Kudva",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg"
+  },
+  "innovaroad": {
+    "alt": "Silver Innova Crysta on a wet road under rain clouds",
+    "w": 1920,
+    "h": 907,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Toyota Innova Crysta",
+    "artist": "Abhishekptlbbk",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg"
+  },
+  "dzire": {
+    "alt": "Silver Maruti Suzuki Dzire",
+    "w": 1920,
+    "h": 1069,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Maruti Suzuki Dzire VXi VVT (front)",
+    "artist": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_(front).JPG"
+  },
+  "ertiga": {
+    "alt": "White Maruti Suzuki Ertiga",
+    "w": 1280,
+    "h": 809,
+    "widths": [
+      640,
+      1280
+    ],
+    "title": "Maruti Suzuki Ertiga(3)",
+    "artist": "Akashpbrahmavar",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(3).jpg"
+  },
+  "thar": {
+    "alt": "White Mahindra Thar on rocky ground",
+    "w": 1920,
+    "h": 1088,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Mahindra Thar ROXX on rocks (cropped)",
+    "artist": "The Drivers Hub",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_ROXX_on_rocks_(cropped).jpg"
+  },
+  "building": {
+    "alt": "House under construction with brick walls and concrete pillars",
+    "w": 1920,
+    "h": 1440,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Low Cost Apartment In Making 02653",
+    "artist": "Biswarup Ganguly",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Low_Cost_Apartment_In_Making_02653.JPG"
+  },
+  "kitchen": {
+    "alt": "Modern kitchen with grey cabinets and a red wall",
+    "w": 960,
+    "h": 640,
+    "widths": [
+      640,
+      960
+    ],
+    "title": "Modular Kitchen Design - Picker Online",
+    "artist": "Pixabay",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Modular_Kitchen_Design_-_Picker_Online.jpg"
+  },
+  "mudde": {
+    "alt": "Ragi mudde in a plate of saaru",
+    "w": 1920,
+    "h": 1440,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Ragi Mudde",
+    "artist": "Arunkumarkn27",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ragi_Mudde.jpg"
+  },
+  "mysorepak": {
+    "alt": "Square of ghee Mysore pak on a banana leaf",
+    "w": 1920,
+    "h": 1280,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Mysore pak",
+    "artist": "Charles Haynes",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mysore_pak.jpg"
+  },
+  "stage": {
+    "alt": "Reception stage with fairy lights and flowers",
+    "w": 1920,
+    "h": 1442,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Wedding reception stage, decorations, Kochi",
+    "artist": "Vis M",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wedding_reception_stage,_decorations,_Kochi.jpg"
+  },
+  "camera": {
+    "alt": "Camera, phone and laptop on a wooden floor",
+    "w": 1920,
+    "h": 1280,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Tabletop with camera and laptop",
+    "artist": "Felix Russell-Saw frsphoto",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Tabletop_with_camera_and_laptop.jpg"
+  },
+  "tools": {
+    "alt": "Hand tools laid out in rows",
+    "w": 1920,
+    "h": 1446,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "title": "Hand-tool set with bits and accessories arranged on a white surface.",
+    "artist": "Wilfredo Rodríguez (Wilfredor)",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Hand-tool_set_with_bits_and_accessories_arranged_on_a_white_surface..jpg"
   }
 } satisfies Record<string, PhotoInfo>;
 

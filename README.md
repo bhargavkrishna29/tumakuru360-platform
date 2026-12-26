@@ -1,30 +1,40 @@
 # Tumakuru360
 
-A static website that shows off Tumakuru's landmarks and sells website design to local businesses. Visitors open a block, use a complete sample site, and press **Get this website**.
+A static city directory for Tumakuru. Visitors pick a category block, see the businesses in it, and open a business's own page. Business owners email you to get listed.
 
 | Route | What it is |
 | --- | --- |
-| `/` | Hero, landmark blocks, eight website blocks, how it works, enquiry |
-| `/places/<name>/` | One page per landmark, with directions |
-| `/directory/` | All designs with search and filters. `?category=restaurants` style links work |
-| `/demo/<kind>/` | Sample sites: restaurant, marriage-hall, clinic, silks, homestay, coaching, properties, salon |
+| `/` | Hero, landmark blocks, category blocks, "Host your business here" |
+| `/restaurants/` | One page per category (12 of them) |
+| `/restaurants/ruchi-restaurant/` | One page per business |
+| `/directory/` | Search across every business |
+| `/places/<name>/` | One page per landmark |
 | `/credits/` | Photo credits, required by the photo licences |
+
+Misspellings such as `/resturants/...` redirect to the right page (`public/_redirects`).
 
 ## Before you go live
 
-1. **Add your WhatsApp number** in `app/site.ts`. Until then the enquiry form is hidden and every contact button opens bhargavengineering.com.
+1. **Replace the test email** in `app/site.ts`. Anyone can read a Mailinator inbox. You can add a WhatsApp number in the same file.
 2. Ask a fluent reader to check the Kannada text.
+3. Replace sample businesses with real ones as they sign up.
 
-The home, landmark and design pages can be indexed by search engines. The sample sites cannot, because their businesses are made up. The site has no accounts, tracking or backend.
+## Add a real business
 
-## Where to edit
+1. In `app/businesses.ts`, copy the sample closest to it.
+2. Change `slug` (this becomes its web address), name, text, prices, hours and `address`.
+3. Add `whatsapp: '919812345678'` or `phone: '+91 98123 45678'`. The buttons then contact the owner directly.
+4. **Delete the `sample: true` line.** This removes the Sample label and lets Google index the page and its category.
+5. For its own photo, put `myphoto-640.webp` and `myphoto-1280.webp` in `public/photos/` and add an entry in `app/photos.ts`.
+
+New category: add a line in `app/categories.ts`. It needs a photo that is already in `app/photos.ts`.
+
+## Other edits
 
 | To change | Edit |
 | --- | --- |
-| WhatsApp, phone, company | `app/site.ts` |
-| Sample sites: text, prices, new business types | `app/designs.ts`; colours in `app/globals.css` (`.theme-...`); fonts in `app/fonts.ts` |
+| Colours of business pages | `.theme-...` in `app/globals.css`; fonts in `app/fonts.ts` |
 | Landmarks | `app/places.ts` |
-| Photos and credits | `public/photos/` and `app/photos.ts` |
 
 ## 1. Run it on an iPad with GitHub Codespaces
 
@@ -38,7 +48,7 @@ npm ci
 npm run dev
 ```
 
-Open port **3000** in the **Ports** tab. Leave the port private. Open each block, try the ಕನ್ನಡ button, and search the designs for `ruchi` or `ನಮ್ಮ ರುಚಿ`.
+Open port **3000** in the **Ports** tab. Leave the port private. Open each block, try the ಕನ್ನಡ button, and search the directory for `ruchi` or `ರುಚಿ`.
 
 ## 2. Build and test the Cloudflare version
 
@@ -49,7 +59,7 @@ npm run build
 npm run preview
 ```
 
-Open private forwarded port **8787**. The production files are in `out/`. Check the landing, directory, direct links to each demo (including after a refresh), and a nonexistent URL. Stop local preview with Ctrl+C before deploying. Commit the source and `package-lock.json`, not `out/`, `.next/`, or the ZIP.
+Open private forwarded port **8787**. The production files are in `out/`. Check the home page, directory, direct links to a few businesses (including after a refresh), and a nonexistent URL. Stop local preview with Ctrl+C before deploying. Commit the source and `package-lock.json`, not `out/`, `.next/`, or the ZIP.
 
 ## 3. Deploy a separate Cloudflare Workers preview
 
@@ -76,6 +86,6 @@ npx wrangler versions upload --name "$LIVE_WORKER" --keep-vars --message "Tumaku
 ```
 
 3. In the **existing** Worker's **Deployments** tab, find the uploaded version by its ID or message and create a deployment sending **100%** of traffic to it. Do not remove or re-add the custom domains. No Dynadot nameserver changes are part of this release.
-4. Verify `https://tumakuru360.in/`, `/directory/`, a landmark page and all demo URLs. Check `www` too if it was configured before. If you see a problem, use **Deployments → Rollback** on the previous deployment.
+4. Verify `https://tumakuru360.in/`, `/directory/`, a landmark page, a category and a business page. Check `www` too if it was configured before. If you see a problem, use **Deployments → Rollback** on the previous deployment.
 
 Cloudflare references: [Static assets](https://developers.cloudflare.com/workers/static-assets/get-started/), [Wrangler versions commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/#versions), [Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/).

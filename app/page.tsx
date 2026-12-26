@@ -1,21 +1,26 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { EnquireButton, Footer, Header } from './components/Chrome';
-import { DesignTile } from './components/DesignTile';
-import { EnquiryForm } from './components/EnquiryForm';
+import { inCategory } from './businesses';
+import { categories } from './categories';
+import { ContactOwner, Footer, Header } from './components/Chrome';
 import { Photo } from './components/Photo';
 import { T } from './components/T';
-import { designs } from './designs';
 import { places } from './places';
-import { hasWhatsApp, site } from './site';
+import { site } from './site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const steps = [
-  { en: 'Open the samples', kn: 'ಮಾದರಿಗಳನ್ನು ನೋಡಿ', textEn: 'Tap around as your customers would. Note what you like and what you’d change.', textKn: 'ನಿಮ್ಮ ಗ್ರಾಹಕರಂತೆ ಬಳಸಿ ನೋಡಿ. ಇಷ್ಟವಾದದ್ದನ್ನು ಗುರುತಿಸಿ.' },
-  { en: 'Send us your details', kn: 'ನಿಮ್ಮ ವಿವರ ಕಳುಹಿಸಿ', textEn: 'Your business name, photos, prices and timings. We’ll reply with a quote.', textKn: 'ಹೆಸರು, ಚಿತ್ರಗಳು, ಬೆಲೆ ಮತ್ತು ಸಮಯ ಕಳುಹಿಸಿ. ನಾವು ದರ ತಿಳಿಸುತ್ತೇವೆ.' },
-  { en: 'Check it, then go live', kn: 'ಪರಿಶೀಲಿಸಿ, ಪ್ರಕಟಿಸಿ', textEn: 'You see the finished site first. It goes online when you say it’s right.', textKn: 'ಮೊದಲು ನೀವು ನೋಡಿ. ನೀವು ಒಪ್ಪಿದ ಮೇಲೆ ಮಾತ್ರ ಪ್ರಕಟವಾಗುತ್ತದೆ.' },
+  { en: 'Email us', kn: 'ಇಮೇಲ್ ಮಾಡಿ', textEn: 'Send your business name, phone number, prices and a few photos.', textKn: 'ಹೆಸರು, ಫೋನ್, ಬೆಲೆ ಮತ್ತು ಕೆಲವು ಚಿತ್ರಗಳನ್ನು ಕಳುಹಿಸಿ.' },
+  { en: 'We make your page', kn: 'ನಾವು ಪುಟ ಮಾಡುತ್ತೇವೆ', textEn: 'With your timings, map and a button that reaches you directly.', textKn: 'ಸಮಯ, ನಕ್ಷೆ ಮತ್ತು ನಿಮ್ಮನ್ನು ನೇರವಾಗಿ ತಲುಪುವ ಬಟನ್‌ನೊಂದಿಗೆ.' },
+  { en: 'You approve, it goes live', kn: 'ಒಪ್ಪಿದ ಮೇಲೆ ಪ್ರಕಟ', textEn: 'Share your own link on WhatsApp, visiting cards and your shop board.', textKn: 'ನಿಮ್ಮ ಲಿಂಕ್ ಅನ್ನು ವಾಟ್ಸ್‌ಆ್ಯಪ್, ಕಾರ್ಡ್ ಮತ್ತು ಅಂಗಡಿ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.' },
 ];
+
+/** Counts real businesses only. */
+function Count({ slug }: { slug: string }) {
+  const n = inCategory(slug).filter((b) => !b.sample).length;
+  return <small>{n ? <T en={`${n} listed`} kn={`${n} ವ್ಯಾಪಾರ`} /> : <T en="Samples for now" kn="ಸದ್ಯಕ್ಕೆ ಮಾದರಿಗಳು" />}</small>;
+}
 
 export default function Home() {
   return (
@@ -24,16 +29,11 @@ export default function Home() {
         <Photo id="devarayanadurga" eager className="hero-photo" />
         <Header overlay />
         <div className="wrap hero-copy">
-          <h1><T en="Put your business on the Tumakuru map." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ, ಇಡೀ ತುಮಕೂರಿಗೆ ಕಾಣಲಿ." /></h1>
-          <p>
-            <T
-              en="We build websites for the city’s restaurants, clinics, shops and marriage halls. Open a sample, pick the one you like, and we’ll make it yours."
-              kn="ಹೋಟೆಲ್, ಕ್ಲಿನಿಕ್, ಅಂಗಡಿ ಮತ್ತು ಕಲ್ಯಾಣ ಮಂಟಪಗಳಿಗೆ ನಾವು ವೆಬ್‌ಸೈಟ್ ಮಾಡಿಕೊಡುತ್ತೇವೆ. ಮಾದರಿ ನೋಡಿ, ಇಷ್ಟವಾದದ್ದನ್ನು ಆರಿಸಿ."
-            />
-          </p>
+          <h1><T en="Your city. Everything connected." kn="ನಮ್ಮ ತುಮಕೂರು. ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ." /></h1>
+          <p><T en="Find restaurants, marriage halls, builders, car rentals and more in Tumakuru." kn="ತುಮಕೂರಿನ ಹೋಟೆಲ್, ಕಲ್ಯಾಣ ಮಂಟಪ, ಬಿಲ್ಡರ್, ಕಾರು ಬಾಡಿಗೆ ಮತ್ತು ಇನ್ನಷ್ಟು ಹುಡುಕಿ." /></p>
           <div className="actions">
-            <a className="btn" href="#designs"><T en="See website designs" kn="ವಿನ್ಯಾಸಗಳನ್ನು ನೋಡಿ" /></a>
-            <EnquireButton className="btn ghost" message="Hello Tumakuru360, I want a website for my business." />
+            <a className="btn" href="#businesses"><T en="Find a business" kn="ವ್ಯಾಪಾರ ಹುಡುಕಿ" /></a>
+            <a className="btn ghost" href="#list"><T en="List your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></a>
           </div>
         </div>
       </div>
@@ -41,7 +41,7 @@ export default function Home() {
       <main>
         <section id="landmarks" className="wrap band">
           <div className="lead">
-            <h2><T en="The city we build for" kn="ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ." /></h2>
+            <h2><T en="Around Tumakuru" kn="ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ." /></h2>
             <p><T en="Hill forts, forest springs and temples, all within a day trip of Tumakuru. Tap a place to plan a visit." kn="ಬೆಟ್ಟ, ಕೋಟೆ, ಚಿಲುಮೆ ಮತ್ತು ದೇವಾಲಯಗಳು. ಭೇಟಿಗೆ ಒಂದು ತಾಣವನ್ನು ಆರಿಸಿ." /></p>
           </div>
           <div className="places">
@@ -57,34 +57,37 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="designs" className="designs band">
+        <section id="businesses" className="tint band">
           <div className="wrap">
             <div className="lead">
-              <h2><T en="Find your business. Open its website." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರದ ವೆಬ್‌ಸೈಟ್ ತೆರೆದು ನೋಡಿ." /></h2>
-              <p><T en="Each block opens a complete sample site. The businesses are made up; the design can be yours." kn="ಪ್ರತಿ ಚೌಕವೂ ಒಂದು ಪೂರ್ಣ ಮಾದರಿ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯುತ್ತದೆ. ಇವು ಕಾಲ್ಪನಿಕ ವ್ಯಾಪಾರಗಳು." /></p>
+              <h2><T en="What do you need today?" kn="ಇಂದು ನಿಮಗೆ ಏನು ಬೇಕು?" /></h2>
+              <p><T en="Open a block to see who’s there, with prices, timings and contact details." kn="ಒಂದು ಚೌಕ ತೆರೆಯಿರಿ. ಬೆಲೆ, ಸಮಯ ಮತ್ತು ಸಂಪರ್ಕ ನೋಡಿ." /></p>
             </div>
-            <div className="tiles">{designs.map((d) => <DesignTile d={d} key={d.kind} />)}</div>
+            <div className="cats">
+              {categories.map((c) => (
+                <Link href={`/${c.slug}/`} className="cat" key={c.slug}>
+                  <Photo id={c.photo} alt="" sizes="(max-width: 800px) 46vw, 300px" />
+                  <strong><T en={c.label} kn={c.kn} /></strong>
+                  <span><T en={c.line} kn={c.lineKn} /></span>
+                  <Count slug={c.slug} />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="wrap band">
-          <h2><T en="From sample to your own site" kn="ಮಾದರಿಯಿಂದ ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ವರೆಗೆ" /></h2>
-          <ol className="steps">
-            {steps.map((s) => (
-              <li key={s.en}><h3><T en={s.en} kn={s.kn} /></h3><p><T en={s.textEn} kn={s.textKn} /></p></li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="enquire" className="enquire band">
-          <div className="wrap enquire-grid">
-            <div>
-              <h2><T en="Tell us about your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರದ ಬಗ್ಗೆ ತಿಳಿಸಿ" /></h2>
-              <p><T en="Don’t see your trade among the samples? Ask anyway. We’ll shape a site around the work you do." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿ ಇಲ್ಲವೇ? ಆದರೂ ಕೇಳಿ. ನಿಮಗೆ ತಕ್ಕಂತೆ ಮಾಡಿಕೊಡುತ್ತೇವೆ." /></p>
-              {!hasWhatsApp && <EnquireButton message="" />}
-              {site.phone && <a className="btn ghost" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}><T en={`Call ${site.phone}`} kn={`ಕರೆ ಮಾಡಿ ${site.phone}`} /></a>}
+        <section id="list" className="navy band">
+          <div className="wrap">
+            <div className="sell">
+              <div>
+                <h2><T en="Host your business here" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿರಲಿ" /></h2>
+                <p><T en={<>Get your own page and your own link, like <Link className="url" href="/restaurants/ruchi-restaurant/">{site.domain}/restaurants/ruchi-restaurant</Link></>} kn={<>ನಿಮ್ಮದೇ ಪುಟ, ನಿಮ್ಮದೇ ಲಿಂಕ್. ಉದಾಹರಣೆಗೆ <Link className="url" href="/restaurants/ruchi-restaurant/">{site.domain}/restaurants/ruchi-restaurant</Link></>} /></p>
+              </div>
+              <ContactOwner />
             </div>
-            {hasWhatsApp && <EnquiryForm options={designs.map((d) => `${d.label} (${d.name})`)} />}
+            <ol className="steps">
+              {steps.map((s) => <li key={s.en}><h3><T en={s.en} kn={s.kn} /></h3><p><T en={s.textEn} kn={s.textKn} /></p></li>)}
+            </ol>
           </div>
         </section>
       </main>

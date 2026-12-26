@@ -1,25 +1,27 @@
 import type { Metadata } from 'next';
+import { businesses } from '../businesses';
 import { Footer, Header } from '../components/Chrome';
 import { T } from '../components/T';
-import { Catalogue } from './Catalogue';
+import { Finder } from './Finder';
 
 export const metadata: Metadata = {
-  title: 'Website designs',
-  description: 'Sample websites for restaurants, clinics, marriage halls, shops, homestays and more in Tumakuru.',
+  title: 'All businesses in Tumakuru',
+  description: 'Search restaurants, marriage halls, builders, car rentals, clinics and more in Tumakuru.',
   alternates: { canonical: '/directory/' },
+  robots: { index: businesses.some((b) => !b.sample), follow: true },
 };
 
 export default function Directory() {
   return (
     <>
       <Header />
-      <main className="designs band tall">
+      <main className="tint band tall">
         <div className="wrap">
           <div className="lead">
-            <h1><T en="Website designs" kn="ವೆಬ್‌ಸೈಟ್ ವಿನ್ಯಾಸಗಳು" /></h1>
-            <p><T en="Open any sample and use it like a customer would. The businesses are made up." kn="ಯಾವುದೇ ಮಾದರಿ ತೆರೆದು ಗ್ರಾಹಕರಂತೆ ಬಳಸಿ ನೋಡಿ. ಇವು ಕಾಲ್ಪನಿಕ ವ್ಯಾಪಾರಗಳು." /></p>
+            <h1><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></h1>
+            <p><T en="Search by name or by what you need. Pages marked Sample are made up, to show what a listing looks like." kn="ಹೆಸರು ಅಥವಾ ಬೇಕಾದ ಸೇವೆ ಹುಡುಕಿ. ‘ಮಾದರಿ’ ಎಂದಿರುವ ಪುಟಗಳು ಕಾಲ್ಪನಿಕ." /></p>
           </div>
-          <Catalogue />
+          <Finder />
         </div>
       </main>
       <Footer />

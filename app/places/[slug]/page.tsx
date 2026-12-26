@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { EnquireButton, Footer, Header } from '../../components/Chrome';
+import { categories } from '../../categories';
+import { Footer, Header } from '../../components/Chrome';
 import { Photo } from '../../components/Photo';
 import { T } from '../../components/T';
 import { photos } from '../../photos';
@@ -44,15 +45,14 @@ export default async function PlacePage({ params }: Props) {
             </aside>
           </div>
         </div>
-        <section className="designs band">
+        <section className="tint band">
           <div className="wrap sell">
             <div>
-              <h2><T en={`Run a stay, hotel or shop near ${p.name}?`} kn="ಇಲ್ಲಿ ಹತ್ತಿರ ವ್ಯಾಪಾರ ನಡೆಸುತ್ತಿದ್ದೀರಾ?" /></h2>
-              <p><T en="Visitors look you up before they leave home. See what your website could look like." kn="ಪ್ರವಾಸಿಗರು ಹೊರಡುವ ಮೊದಲೇ ನಿಮ್ಮನ್ನು ಹುಡುಕುತ್ತಾರೆ. ಮಾದರಿ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ." /></p>
+              <h2><T en="Plan the trip" kn="ಪ್ರವಾಸ ಯೋಜಿಸಿ" /></h2>
+              <p><T en="Hire a car, book a room or find lunch on the way." kn="ಕಾರು ಬಾಡಿಗೆ, ಕೊಠಡಿ, ಊಟ ಎಲ್ಲವೂ ಇಲ್ಲಿ ಹುಡುಕಿ." /></p>
             </div>
-            <div className="actions">
-              <Link className="btn" href="/demo/homestay/"><T en="See the homestay site" kn="ಹೋಂಸ್ಟೇ ಮಾದರಿ ನೋಡಿ" /></Link>
-              <EnquireButton className="btn ghost" message={`Hello Tumakuru360, I run a business near ${p.name} and want a website.`} />
+            <div className="chips links">
+              {categories.filter((c) => ['car-rentals', 'homestays', 'restaurants'].includes(c.slug)).map((c) => <Link href={`/${c.slug}/`} key={c.slug}><T en={c.label} kn={c.kn} /></Link>)}
             </div>
           </div>
         </section>
