@@ -5,8 +5,8 @@ import { inCategory } from '../businesses';
 import { categories } from '../categories';
 import { BusinessTile } from '../components/BusinessTile';
 import { ContactOwner, Footer, Header } from '../components/Chrome';
+import { HostButton } from '../components/HostForm';
 import { T } from '../components/T';
-import { listingMail } from '../site';
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -43,10 +43,10 @@ export default async function CategoryPage({ params }: Props) {
             </div>
             <div className="tiles">
               {list.map((b) => <BusinessTile b={b} key={b.slug} />)}
-              <a className="spot" href={listingMail(c.label)}>
+              <HostButton className="spot" category={c.slug}>
                 <strong><T en={`Your ${c.one} here`} kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿ" /></strong>
-                <span className="go"><T en="Email us to list it" kn="ಸೇರಿಸಲು ಇಮೇಲ್ ಮಾಡಿ" /> <span aria-hidden="true">→</span></span>
-              </a>
+                <span className="go"><T en="Fill in the form" kn="ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ" /> <span aria-hidden="true">→</span></span>
+              </HostButton>
             </div>
           </div>
         </section>
@@ -62,7 +62,7 @@ export default async function CategoryPage({ params }: Props) {
               <h2><T en={`Run a ${c.one} in Tumakuru?`} kn="ತುಮಕೂರಿನಲ್ಲಿ ವ್ಯಾಪಾರ ನಡೆಸುತ್ತಿದ್ದೀರಾ?" /></h2>
               <p><T en="We’ll make a page for it here, with your photos, prices and contact details." kn="ನಿಮ್ಮ ಚಿತ್ರ, ಬೆಲೆ ಮತ್ತು ಸಂಪರ್ಕದೊಂದಿಗೆ ಇಲ್ಲಿ ಒಂದು ಪುಟ ಮಾಡಿಕೊಡುತ್ತೇವೆ." /></p>
             </div>
-            <ContactOwner category={c.label} />
+            <ContactOwner category={c.slug} />
           </div>
         </section>
       </main>

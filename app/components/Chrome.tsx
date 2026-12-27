@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { LangToggle } from './LangToggle';
 import { T } from './T';
-import { listingMail, site, whatsappHref } from '../site';
+import { HostButton } from './HostForm';
+import { site, whatsappHref } from '../site';
 
 export function Logo() {
   return (
@@ -32,26 +33,23 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
   );
 }
 
-/** "Email us", or "Email or WhatsApp us" once a WhatsApp number is set in site.ts. */
+/** Mentions WhatsApp once a number is set in site.ts. */
 export function ReachUs() {
   return site.whatsapp
-    ? <T en="Email or WhatsApp us your business details. We’ll do the rest." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರದ ವಿವರಗಳನ್ನು ಇಮೇಲ್ ಅಥವಾ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ. ಉಳಿದದ್ದು ನಮ್ಮ ಕೆಲಸ." />
-    : <T en="Email us your business details. We’ll do the rest." kn="ನಿಮ್ಮ ವ್ಯಾಪಾರದ ವಿವರಗಳನ್ನು ಇಮೇಲ್ ಮಾಡಿ. ಉಳಿದದ್ದು ನಮ್ಮ ಕೆಲಸ." />;
+    ? <T en="Fill in a short form or WhatsApp us. We’ll do the rest." kn="ಚಿಕ್ಕ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ ಅಥವಾ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ. ಉಳಿದದ್ದು ನಮ್ಮ ಕೆಲಸ." />
+    : <T en="Fill in a short form. We’ll do the rest." kn="ಚಿಕ್ಕ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ. ಉಳಿದದ್ದು ನಮ್ಮ ಕೆಲಸ." />;
 }
 
-/** Ways to reach the site owner about getting listed. The address is also shown as text, for visitors without a mail app. */
+/** Ways to reach the site owner about getting listed. Pass a category slug to choose it in the form. */
 export function ContactOwner({ category = '' }: { category?: string }) {
   return (
-    <div className="contact">
-      <div className="actions">
-        <a className="btn" href={listingMail(category)}><T en="Email us your details" kn="ನಿಮ್ಮ ವಿವರ ಇಮೇಲ್ ಮಾಡಿ" /></a>
-        {site.whatsapp && (
-          <a className="btn ghost" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want to list my business.${category ? ` Type: ${category}` : ''}`)}>
-            <T en="WhatsApp" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್" />
-          </a>
-        )}
-      </div>
-      <p className="address"><T en="Or write to" kn="ಅಥವಾ ಬರೆಯಿರಿ:" /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <div className="actions">
+      <HostButton className="btn" category={category}><T en="Host your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
+      {site.whatsapp && (
+        <a className="btn ghost" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want to list my business.`)}>
+          <T en="WhatsApp" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್" />
+        </a>
+      )}
     </div>
   );
 }
@@ -68,7 +66,7 @@ export function Footer() {
           <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
           <Link href="/credits/"><T en="Photo credits" kn="ಚಿತ್ರ ಕೃಪೆ" /></Link>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <HostButton><T en="Host your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
         </nav>
         <p className="fine">© 2026 {site.name}. Powered by <a href={site.companyUrl}>{site.company}</a>.</p>
       </div>

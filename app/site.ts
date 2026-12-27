@@ -6,26 +6,16 @@ export const site = {
   domain: 'tumakuru360.in',
   name: 'Tumakuru360',
 
-  // Shown publicly. Businesses write here to get listed.
+  // Shown only if the "Host your business" form can't be sent.
   email: 'hello@tumakuru360.in',
 
   // Optional WhatsApp number with country code, digits only: '919812345678'.
-  // When filled in, a WhatsApp button appears beside the email button.
+  // When filled in, a WhatsApp button appears beside the form button.
   whatsapp: '',
 
   company: 'Bhargav Engineering',
   companyUrl: 'https://www.bhargavengineering.com/',
 };
 
-export const mailHref = (subject: string, body: string) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
-
 export const whatsappHref = (number: string, text: string) =>
   `https://wa.me/${number.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
-
-/** Ready-to-send email asking to be listed. */
-export const listingMail = (category = '') =>
-  mailHref(
-    `List my business on ${site.name}`,
-    `Hello,\n\nI want a page for my business on ${site.domain}.\n\nBusiness name:\nType of business: ${category}\nMy name:\nPhone:\nArea in Tumakuru:\n`,
-  );

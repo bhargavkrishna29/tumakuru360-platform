@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { fontVars } from './fonts';
+import { HostForm } from './components/HostForm';
 import { site } from './site';
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" data-lang="en" className={fontVars} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: restoreLanguage }} />
-        {children}
+        <HostForm>{children}</HostForm>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 # Tumakuru360
 
-A static city directory for Tumakuru. Visitors pick a category block, see the businesses in it, and open a business's own page. Business owners email you to get listed.
+A static city directory for Tumakuru. Visitors pick a category block, see the businesses in it, and open a business's own page. Business owners fill in a form to get listed. It is sent through bhargavengineering.com (repo `lekha-tracker-receipt-analyzer`, `app/api/register-business`), which emails hello@tumakuru360.in. If you change the form's fields or checks in `app/register.ts`, change `lib/businesses.ts` there too, and publish that first.
 
 | Route | What it is |
 | --- | --- |
@@ -15,7 +15,7 @@ Misspellings such as `/resturants/...` redirect to the right page (`public/_redi
 
 ## Still to do
 
-1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then appear by themselves. The public email is in the same file.
+1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then appear by themselves.
 2. Ask a fluent reader to check the Kannada text.
 3. Replace sample businesses with real ones as they sign up.
 

@@ -98,7 +98,7 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
 .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; font-weight: 650; }
 .tile-foot small { padding: 3px 10px 1px; border: 1px solid currentColor; border-radius: 6px; font-size: 14px; }
 .tile:hover .go, .spot:hover .go { text-decoration: underline; text-underline-offset: 4px; }
-.spot { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 260px; padding: 28px 24px; border: 2px dashed #5f7f79; border-radius: 8px; }
+.spot { display: flex; text-align: left; flex-direction: column; justify-content: center; gap: 10px; min-height: 260px; padding: 28px 24px; border: 2px dashed #5f7f79; border-radius: 8px; }
 .spot strong { font-size: 28px; font-weight: 700; font-stretch: 88%; line-height: 1.15; }
 .spot .go { color: #0a6a5b; font-weight: 650; }
 
@@ -126,8 +126,6 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
 .sell > div:first-child { flex: 1 1 420px; }
 .sell p { max-width: 56ch; margin-top: 14px; }
 .sell .actions { margin-top: 0; }
-.sell .address { margin-top: 12px; }
-.address a { text-decoration: underline; text-underline-offset: 4px; }
 .navy .steps { padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid #ffffff40; }
 .navy .steps p { color: #c6d4e0; }
 .navy .steps li::before { color: var(--mint); }
@@ -135,9 +133,30 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
 .foot { background: #0b1a2c; color: #dbe5ed; font-size: 16px; }
 .foot .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; padding-block: 44px 32px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; }
-.foot nav a { padding-block: 10px; }
+.foot nav :is(a, button) { padding-block: 10px; }
 .foot div p { margin-top: 8px; }
 .foot .fine { grid-column: 1 / -1; font-size: 15px; color: #a9bac8; }
+
+/* "Host your business" form */
+.host-dialog { width: min(720px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 8px; background: #fff; color: var(--ink); overflow-y: auto; }
+.host-dialog::backdrop { background: #0b1a2cd9; }
+.host-sheet { position: relative; padding: clamp(22px, 4vw, 40px); }
+.host-sheet h2 { padding-right: 84px; font-size: clamp(28px, 3.6vw, 38px); }
+.host-sheet h2 + p { margin-top: 12px; overflow-wrap: anywhere; }
+.host-close { position: absolute; top: clamp(16px, 3vw, 30px); right: clamp(14px, 3vw, 30px); min-height: 44px; padding: 6px 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.host-sheet form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.host-sheet .wide, .host-sheet form h2 { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field label { font-weight: 600; }
+.field :is(input, select, textarea) { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid #72828f; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.field :is(input, select, textarea) { scroll-margin-top: 64px; }
+.field [aria-invalid="true"] { border: 2px solid #b3261e; }
+.host-sheet .error { color: #b3261e; font-size: 16px; }
+.host-sheet .error a { text-decoration: underline; }
+.host-sheet .btn:disabled { opacity: .7; cursor: default; }
+.host-sheet .fine { color: var(--grey); font-size: 15px; }
+.trap { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .host-sheet form { grid-template-columns: minmax(0, 1fr); } }
 
 /* Landmark pages */
 .place-page { padding-block: 24px clamp(48px, 7vw, 88px); }

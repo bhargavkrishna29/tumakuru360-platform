@@ -161,7 +161,7 @@ export default async function BusinessPage({ params }: Props) {
             <h2><T en="Want a page like this?" kn="ನಿಮಗೂ ಇಂಥ ಪುಟ ಬೇಕೇ?" /></h2>
             <p><ReachUs /></p>
           </div>
-          <ContactOwner category={c.label} />
+          <ContactOwner category={c.slug} />
         </div>
       </section>
     </>
