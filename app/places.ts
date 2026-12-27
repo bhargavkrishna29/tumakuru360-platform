@@ -33,6 +33,21 @@ export const places: Place[] = [
     map: 'Kaidala Chennakeshava Temple, Tumakuru',
   },
   {
+    slug: 'kote-anjaneya',
+    photo: 'koteanjaneya',
+    name: 'Kote Anjaneya Temple',
+    kn: 'ಕೋಟೆ ಆಂಜನೇಯ ದೇವಾಲಯ',
+    line: 'A 75-foot Hanuman stands over the entrance, in the middle of the city.',
+    lineKn: 'ನಗರದ ಮಧ್ಯೆ 75 ಅಡಿ ಎತ್ತರದ ಹನುಮಂತ.',
+    distance: 'In Tumakuru city, about 800 m from the KSRTC bus stand',
+    about: [
+      'The 75-foot Hanuman at the entrance carries Rama and Lakshmana on his shoulders. The statue was inaugurated in May 2005.',
+      'The temple is older than the statue. By tradition its idol is one of 732 Hanuman idols consecrated by Sri Vyasaraja, the rajaguru of the Vijayanagara empire.',
+    ],
+    goodFor: ['Pilgrims', 'Photos', 'A quick stop in the city'],
+    map: 'Kote Anjaneya Swamy Temple, Tumakuru',
+  },
+  {
     slug: 'siddaganga-matha',
     photo: 'siddaganga',
     name: 'Siddaganga Matha',

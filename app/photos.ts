@@ -417,6 +417,21 @@ export const photos = {
     "licence": "CC0",
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Hand-tool_set_with_bits_and_accessories_arranged_on_a_white_surface..jpg"
+  },
+  "koteanjaneya": {
+    "alt": "Tall Hanuman statue under an arch, with Rama and Lakshmana on his shoulders",
+    "w": 1660,
+    "h": 1077,
+    "widths": [
+      640,
+      1280,
+      1660
+    ],
+    "title": "Anjaneya Temple Tumkur",
+    "artist": "Manjeshpv",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Anjaneya_Temple_Tumkur.JPG"
   }
 } satisfies Record<string, PhotoInfo>;
 
