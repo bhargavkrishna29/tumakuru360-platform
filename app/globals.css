@@ -54,14 +54,16 @@ html[data-lang="kn"] :is(h1, h2) { line-height: 1.25; letter-spacing: 0; }
 .lang { min-height: 44px; padding: 4px 16px; border: 1px solid #ffffff80; border-radius: 8px; color: #fff; font-weight: 600; background: #11243b59; }
 .lang:hover { background: #fff; color: var(--navy); }
 
-/* Hero */
-.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(92svh, 860px); background: var(--navy); color: #fff; }
+/* Hero. Shorter than the screen, so the business blocks show and people know to scroll. */
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(74svh, 820px); background: var(--navy); color: #fff; }
 .hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0b1a2ca6 0, #0b1a2c1a 26%, #0b1a2c59 48%, #0b1a2ce6 100%); }
-.hero-copy { margin-top: auto; padding-block: 140px clamp(36px, 6vw, 72px); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b1a2ca6 0, #0b1a2c8c 38%, #0b1a2c00 66%), linear-gradient(180deg, #0b1a2ca6 0, #0b1a2c26 30%, #0b1a2c40 55%, #0b1a2cd9 100%); }
+.hero-copy { margin-top: auto; padding-block: clamp(20px, 8svh, 120px) clamp(28px, 4vw, 52px); }
 .hero h1 { max-width: 13ch; font-size: clamp(44px, 8vw, 96px); line-height: .98; font-stretch: 80%; font-weight: 750; }
 html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72px); line-height: 1.2; }
 .hero-copy p { max-width: 54ch; margin-top: 18px; font-size: clamp(17px, 1.6vw, 20px); }
+
+.hero-pause { position: absolute; right: 20px; bottom: 20px; min-height: 44px; padding: 9px 16px 6px; border-radius: 8px; background: #0b1a2cd9; font-size: 16px; }
 
 /* Landmarks */
 .places { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
@@ -76,6 +78,7 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
 .place-text > span { max-width: 44ch; font-size: 16px; line-height: 1.4; }
 
 /* Category blocks */
+#businesses { padding-top: clamp(32px, 4vw, 60px); }
 .tint { background: #e6eeec; }
 .cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .cat { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 18px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px #11243b26; transition: transform .25s ease, box-shadow .25s ease; }
@@ -300,7 +303,11 @@ html[data-lang="kn"] .hero h1 { max-width: 16ch; font-size: clamp(36px, 6vw, 72p
   .cat > span { font-size: 15px; }
   .spot { min-height: 200px; }
   .place, .place:nth-child(n) { grid-column: 1 / -1; height: 300px; }
-  .hero-copy .btn { width: 100%; }
+  .hero::after { background: linear-gradient(180deg, #0b1a2ca6 0, #0b1a2c99 55%, #0b1a2ce6 100%); }
+  .hero-copy { padding-block: 12px 74px; }
+  .hero-copy .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-copy .btn { padding-inline: 8px; font-size: 16px; line-height: 1.25; text-align: center; }
+  .hero-pause { right: 14px; bottom: 14px; }
   .s-facts dl, .s-features dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .s-features dl, .s-fleet { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .s-fleet { gap: 32px; }

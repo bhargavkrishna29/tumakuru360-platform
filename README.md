@@ -4,7 +4,7 @@ A static city directory for Tumakuru. Visitors pick a category block, see the bu
 
 | Route | What it is |
 | --- | --- |
-| `/` | Hero, landmark blocks, category blocks, "Host your business here" |
+| `/` | Film (`public/video`), category blocks, landmark blocks, "Host your business here" |
 | `/restaurants/` | One page per category (12 of them) |
 | `/restaurants/ruchi-restaurant/` | One page per business |
 | `/directory/` | Search across every business |

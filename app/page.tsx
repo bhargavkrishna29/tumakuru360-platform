@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { inCategory } from './businesses';
 import { categories } from './categories';
 import { ContactOwner, Footer, Header, ReachUs } from './components/Chrome';
+import { CityVideo } from './components/CityVideo';
 import { Photo } from './components/Photo';
 import { T } from './components/T';
 import { places } from './places';
@@ -26,6 +27,7 @@ export default function Home() {
     <>
       <div className="hero">
         <Photo id="devarayanadurga" eager className="hero-photo" />
+        <CityVideo />
         <Header overlay />
         <div className="wrap hero-copy">
           <h1><T en="Your city. Everything connected." kn="ನಮ್ಮ ತುಮಕೂರು. ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ." /></h1>
@@ -38,24 +40,6 @@ export default function Home() {
       </div>
 
       <main>
-        <section id="landmarks" className="wrap band">
-          <div className="lead">
-            <h2><T en="Around Tumakuru" kn="ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ." /></h2>
-            <p><T en="Hill forts, forest springs and temples, all within a day trip of Tumakuru. Tap a place to plan a visit." kn="ಬೆಟ್ಟ, ಕೋಟೆ, ಚಿಲುಮೆ ಮತ್ತು ದೇವಾಲಯಗಳು. ಭೇಟಿಗೆ ಒಂದು ತಾಣವನ್ನು ಆರಿಸಿ." /></p>
-          </div>
-          <div className="places">
-            {places.map((p) => (
-              <Link href={`/places/${p.slug}/`} className="place" key={p.slug}>
-                <Photo id={p.photo} sizes="(max-width: 620px) 92vw, (max-width: 1000px) 60vw, 720px" />
-                <span className="place-text">
-                  <strong><T en={p.name} kn={p.kn} /></strong>
-                  <span><T en={p.line} kn={p.lineKn} /></span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section id="businesses" className="tint band">
           <div className="wrap">
             <div className="lead">
@@ -72,6 +56,24 @@ export default function Home() {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="landmarks" className="wrap band">
+          <div className="lead">
+            <h2><T en="Around Tumakuru" kn="ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ." /></h2>
+            <p><T en="Hill forts, forest springs and temples, all within a day trip of Tumakuru. Tap a place to plan a visit." kn="ಬೆಟ್ಟ, ಕೋಟೆ, ಚಿಲುಮೆ ಮತ್ತು ದೇವಾಲಯಗಳು. ಭೇಟಿಗೆ ಒಂದು ತಾಣವನ್ನು ಆರಿಸಿ." /></p>
+          </div>
+          <div className="places">
+            {places.map((p) => (
+              <Link href={`/places/${p.slug}/`} className="place" key={p.slug}>
+                <Photo id={p.photo} sizes="(max-width: 620px) 92vw, (max-width: 1000px) 60vw, 720px" />
+                <span className="place-text">
+                  <strong><T en={p.name} kn={p.kn} /></strong>
+                  <span><T en={p.line} kn={p.lineKn} /></span>
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 

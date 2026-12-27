@@ -23,8 +23,8 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       <div className="wrap">
         <Logo />
         <nav aria-label="Main">
-          <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
+          <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
           <Link href="/#list"><T en="List yours" kn="ನಿಮ್ಮದನ್ನು ಸೇರಿಸಿ" /></Link>
         </nav>
         <LangToggle />
@@ -63,8 +63,8 @@ export function Footer() {
           <p lang="kn">ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ.</p>
         </div>
         <nav aria-label="Footer">
-          <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
+          <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
           <Link href="/credits/"><T en="Photo credits" kn="ಚಿತ್ರ ಕೃಪೆ" /></Link>
           <HostButton><T en="Host your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
         </nav>
