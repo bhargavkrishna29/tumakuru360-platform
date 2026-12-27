@@ -7,8 +7,7 @@ export const site = {
   name: 'Tumakuru360',
 
   // Shown publicly. Businesses write here to get listed.
-  // TEST ADDRESS: Mailinator inboxes can be read by anyone. Replace before going live.
-  email: 'tumakuru360@mailinator.com',
+  email: 'hello@tumakuru360.in',
 
   // Optional WhatsApp number with country code, digits only: '919812345678'.
   // When filled in, a WhatsApp button appears beside the email button.

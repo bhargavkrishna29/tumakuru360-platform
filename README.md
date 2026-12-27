@@ -13,9 +13,9 @@ A static city directory for Tumakuru. Visitors pick a category block, see the bu
 
 Misspellings such as `/resturants/...` redirect to the right page (`public/_redirects`).
 
-## Before you go live
+## Still to do
 
-1. **Replace the test email** in `app/site.ts`. Anyone can read a Mailinator inbox. You can add a WhatsApp number in the same file.
+1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then appear by themselves. The public email is in the same file.
 2. Ask a fluent reader to check the Kannada text.
 3. Replace sample businesses with real ones as they sign up.
 
