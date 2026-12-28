@@ -2,6 +2,8 @@
   "name": "tumakuru360",
   "compatibility_date": "2026-12-07",
   "workers_dev": true,
+  // Lets Cloudflare build a preview link for every branch except main.
+  "previews": {},
   "assets": {
     "directory": "./out",
     "html_handling": "force-trailing-slash",

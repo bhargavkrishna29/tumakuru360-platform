@@ -26,15 +26,18 @@ export default function Home() {
   return (
     <>
       <div className="hero">
-        <Photo id="devarayanadurga" eager className="hero-photo" />
         <CityVideo />
         <Header overlay />
         <div className="wrap hero-copy">
           <h1><T en="Your city. Everything connected." kn="ನಮ್ಮ ತುಮಕೂರು. ಎಲ್ಲವೂ ಒಂದೇ ಕಡೆ." /></h1>
           <p><T en="Find restaurants, marriage halls, builders, car rentals and more in Tumakuru." kn="ತುಮಕೂರಿನ ಹೋಟೆಲ್, ಕಲ್ಯಾಣ ಮಂಟಪ, ಬಿಲ್ಡರ್, ಕಾರು ಬಾಡಿಗೆ ಮತ್ತು ಇನ್ನಷ್ಟು ಹುಡುಕಿ." /></p>
-          <div className="actions">
-            <a className="btn" href="#businesses"><T en="Find a business" kn="ವ್ಯಾಪಾರ ಹುಡುಕಿ" /></a>
-            <a className="btn ghost" href="#list"><T en="List your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></a>
+          <form className="ask" action="/directory/" role="search">
+            <input id="ask" type="search" name="q" placeholder=" " autoComplete="off" />
+            <label htmlFor="ask"><T en="Try “dosa” or “plumber”" kn="ಉದಾ: ಹೋಟೆಲ್, ಕಾರು" /></label>
+            <button type="submit"><T en="Search" kn="ಹುಡುಕಿ" /></button>
+          </form>
+          <div className="quick">
+            {categories.slice(0, 4).map((c) => <Link href={`/${c.slug}/`} key={c.slug}><T en={c.label} kn={c.kn} /></Link>)}
           </div>
         </div>
       </div>
@@ -78,7 +81,7 @@ export default function Home() {
         </section>
 
         <section id="list" className="navy band">
-          <div className="wrap">
+          <div className="wrap"><div className="panel">
             <div className="sell">
               <div>
                 <h2><T en="Host your business here" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿರಲಿ" /></h2>
@@ -89,7 +92,7 @@ export default function Home() {
             <ol className="steps">
               {steps.map((s) => <li key={s.en}><h3><T en={s.en} kn={s.kn} /></h3><p><T en={s.textEn} kn={s.textKn} /></p></li>)}
             </ol>
-          </div>
+          </div></div>
         </section>
       </main>
       <Footer />
