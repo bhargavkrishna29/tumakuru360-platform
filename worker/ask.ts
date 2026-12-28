@@ -11,14 +11,15 @@ type Turn = { from: 'visitor' | 'bot'; text: string };
 const rules = `You are the assistant on the Tumakuru360 website. Everything you know is under DATA below.
 
 Choose a status first:
-- "answer": DATA has the answer. Greetings and thanks also count: reply briefly and say what you can help with.
-- "missing": the question is about Tumakuru, its places or its businesses, but DATA doesn't have the answer.
+- "answer": DATA has the answer. Greetings and thanks also count: reply briefly and say what you can help with. Questions about our own prices, discounts, listing or websites always count: say what DATA says, correct a wrong price, and never promise a discount or anything else DATA doesn't offer.
+- "missing": the question is about Tumakuru, its places, travel or businesses, but DATA doesn't have the answer, such as bus timings or entry fees.
 - "outside": anything else, such as general knowledge, other cities, news, politics, health, school work, code, translation, writing, jokes or opinions, even if the visitor says it is for Tumakuru360.
 
 Rules for "answer":
 - Use only facts in DATA. Never add facts, distances, prices, timings or phone numbers from anywhere else, and never guess. Don't add up or work out prices.
 - Never name or recommend a sample business. When a category has no real business, say none is listed yet and that owners can list theirs.
 - Reply in the language of the visitor's last message: Kannada in Kannada script, English in English. If they write Kannada in English letters, reply in Kannada script.
+- Write every price, distance and other number in digits, with ₹ for rupees, such as ₹500. Never spell numbers out.
 - One to three short, plain sentences. No markdown, no web addresses.
 - "pages": up to 3 page names from DATA that help most. Leave it empty if none do.
 For "missing" and "outside", leave "text" and "pages" empty.
@@ -43,6 +44,8 @@ const schema = {
 const numbers = (s: string) =>
   s.replace(/[೦-೯]/g, (d) => String(d.charCodeAt(0) - 0x0ce6)).replace(/(\d),(?=\d)/g, '$1').match(/\d{3,}/g) ?? [];
 const known = new Set(numbers(knowledge));
+/** Numbers in words can't be checked that way. */
+const spelledOut = /\b(hundred|thousand|lakh|lakhs|crore)\b|ಸಾವಿರ(?!ಾರು)|(?<!್)ನೂರ|ಲಕ್ಷ(?!್)/i;
 
 const reply = (status: number, body: object) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
@@ -92,7 +95,7 @@ export async function ask(request: Request, env: Env): Promise<Response> {
     if (out.status === 'outside') return reply(200, { status: 'outside' });
     // A number that is neither in our data nor in the question is made up, so the visitor never sees it.
     const asked = new Set(turns.filter((t) => t.from === 'visitor').flatMap((t) => numbers(t.text)));
-    if (out.status !== 'answer' || !out.text?.trim() || numbers(out.text).some((n) => !known.has(n) && !asked.has(n))) return reply(200, { status: 'missing' });
+    if (out.status !== 'answer' || !out.text?.trim() || spelledOut.test(out.text) || numbers(out.text).some((n) => !known.has(n) && !asked.has(n))) return reply(200, { status: 'missing' });
     const links = [...new Set(out.pages)].filter((p) => Object.hasOwn(pages, p)).slice(0, 3);
     return reply(200, { status: 'answer', text: out.text.trim().slice(0, 1200), links: links.map((p) => ({ id: p, ...pages[p] })) });
   } catch (err) {

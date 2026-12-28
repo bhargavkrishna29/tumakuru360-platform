@@ -4,6 +4,8 @@
   "workers_dev": true,
   // Lets Cloudflare build a preview link for every branch except main. Previews don't share the live site's settings.
   "previews": {
+    // Keeps the assistant's error messages, never questions or visitor details.
+    "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
     "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "3602", "simple": { "limit": 10, "period": 60 } }]
   },
   // Each visitor can ask the assistant this many questions a minute.
