@@ -1,5 +1,6 @@
 import Link from './Link';
 import { LangToggle } from './LangToggle';
+import { ModeToggle } from './ModeToggle';
 import { T } from './T';
 import { HostButton } from './HostForm';
 import { site, whatsappHref } from '../site';
@@ -25,8 +26,9 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         <nav aria-label="Main">
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
           <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
-          <Link href="/#list"><T en="List yours" kn="ನಿಮ್ಮದನ್ನು ಸೇರಿಸಿ" /></Link>
+          <Link href="/#list"><T en="For businesses" kn="ವ್ಯಾಪಾರಿಗಳಿಗೆ" /></Link>
         </nav>
+        <ModeToggle />
         <LangToggle />
       </div>
     </header>
@@ -44,9 +46,9 @@ export function ReachUs() {
 export function ContactOwner({ category = '' }: { category?: string }) {
   return (
     <div className="actions">
-      <HostButton className="btn" category={category}><T en="Host your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
+      <HostButton className="btn" category={category}><T en="Get my website" kn="ನನ್ನ ವೆಬ್‌ಸೈಟ್ ಬೇಕು" /></HostButton>
       {site.whatsapp && (
-        <a className="btn ghost" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want to list my business.`)}>
+        <a className="btn ghost" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want a website for my business.`)}>
           <T en="WhatsApp" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್" />
         </a>
       )}
@@ -54,8 +56,34 @@ export function ContactOwner({ category = '' }: { category?: string }) {
   );
 }
 
+/** Marks text the owner hasn't confirmed yet. Set `draft` to false in site.ts to remove every one. */
+export function Draft() {
+  return site.draft && <small className="draft"><T en="Draft" kn="ಕರಡು" /></small>;
+}
+
+const whatsappIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5Z" /><path fill="currentColor" transform="translate(6.1 6.1) scale(.5)" d="M6.62 10.79a15.1 15.1 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" /></svg>;
+
+/** Floats on every page except the business pages, where a customer would message us instead of the shop. */
+function WhatsAppButton() {
+  if (site.whatsapp) {
+    return (
+      <a className="wa wa-btn" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want a website for my business.`)}>
+        {whatsappIcon}<span><T en="WhatsApp us" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ" /></span>
+      </a>
+    );
+  }
+  return site.draft && (
+    <details className="wa">
+      <summary className="wa-btn">{whatsappIcon}<span><T en="WhatsApp us" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ" /></span></summary>
+      <p><Draft /> <T en="This will open a WhatsApp chat once the number is added." kn="ಸಂಖ್ಯೆ ಸೇರಿಸಿದ ಮೇಲೆ ಇಲ್ಲಿ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ." /></p>
+    </details>
+  );
+}
+
 export function Footer() {
   return (
+    <>
+    <WhatsAppButton />
     <footer className="foot">
       <div className="wrap">
         <div>
@@ -65,11 +93,13 @@ export function Footer() {
         <nav aria-label="Footer">
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
           <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
+          <Link href="/#about"><T en="About us" kn="ನಮ್ಮ ಬಗ್ಗೆ" /></Link>
           <Link href="/credits/"><T en="Photo credits" kn="ಚಿತ್ರ ಕೃಪೆ" /></Link>
           <HostButton><T en="Host your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
         </nav>
         <p className="fine">© 2026 {site.name}. Powered by <a href={site.companyUrl}>{site.company}</a>.</p>
       </div>
     </footer>
+    </>
   );
 }

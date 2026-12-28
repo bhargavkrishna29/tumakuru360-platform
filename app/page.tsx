@@ -2,17 +2,20 @@ import type { Metadata } from 'next';
 import Link from './components/Link';
 import { inCategory } from './businesses';
 import { categories } from './categories';
-import { ContactOwner, Footer, Header, ReachUs } from './components/Chrome';
+import { ContactOwner, Draft, Footer, Header, ReachUs } from './components/Chrome';
 import { CityVideo } from './components/CityVideo';
+import { HostButton } from './components/HostForm';
 import { Photo } from './components/Photo';
 import { T } from './components/T';
 import { places } from './places';
+import { plans } from './plans';
+import { site } from './site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const steps = [
   { en: 'Send your details', kn: 'ವಿವರ ಕಳುಹಿಸಿ', textEn: 'Business name, phone number, prices and a few photos.', textKn: 'ಹೆಸರು, ಫೋನ್, ಬೆಲೆ ಮತ್ತು ಕೆಲವು ಚಿತ್ರಗಳನ್ನು ಕಳುಹಿಸಿ.' },
-  { en: 'We make your page', kn: 'ನಾವು ಪುಟ ಮಾಡುತ್ತೇವೆ', textEn: 'With your timings, map and a button that reaches you directly.', textKn: 'ಸಮಯ, ನಕ್ಷೆ ಮತ್ತು ನಿಮ್ಮನ್ನು ನೇರವಾಗಿ ತಲುಪುವ ಬಟನ್‌ನೊಂದಿಗೆ.' },
+  { en: 'We build your website', kn: 'ನಾವು ವೆಬ್‌ಸೈಟ್ ಮಾಡುತ್ತೇವೆ', textEn: 'With your timings, map and a button that reaches you directly.', textKn: 'ಸಮಯ, ನಕ್ಷೆ ಮತ್ತು ನಿಮ್ಮನ್ನು ನೇರವಾಗಿ ತಲುಪುವ ಬಟನ್‌ನೊಂದಿಗೆ.' },
   { en: 'You approve, it goes live', kn: 'ಒಪ್ಪಿದ ಮೇಲೆ ಪ್ರಕಟ', textEn: 'Share your own link on WhatsApp, visiting cards and your shop board.', textKn: 'ನಿಮ್ಮ ಲಿಂಕ್ ಅನ್ನು ವಾಟ್ಸ್‌ಆ್ಯಪ್, ಕಾರ್ಡ್ ಮತ್ತು ಅಂಗಡಿ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.' },
 ];
 
@@ -36,9 +39,7 @@ export default function Home() {
             <label htmlFor="ask"><T en="Try “dosa” or “plumber”" kn="ಉದಾ: ಹೋಟೆಲ್, ಕಾರು" /></label>
             <button type="submit"><T en="Search" kn="ಹುಡುಕಿ" /></button>
           </form>
-          <div className="quick">
-            {categories.slice(0, 4).map((c) => <Link href={`/${c.slug}/`} key={c.slug}><T en={c.label} kn={c.kn} /></Link>)}
-          </div>
+          <p className="own"><T en="Own a business?" kn="ನಿಮ್ಮದು ವ್ಯಾಪಾರವೇ?" /> <Link href="/#list"><T en="We build your website and list it here" kn="ವೆಬ್‌ಸೈಟ್ ಮಾಡಿ ಇಲ್ಲಿ ಸೇರಿಸುತ್ತೇವೆ" /> <span aria-hidden="true">→</span></Link></p>
         </div>
       </div>
 
@@ -84,7 +85,7 @@ export default function Home() {
           <div className="wrap"><div className="panel">
             <div className="sell">
               <div>
-                <h2><T en="Host your business here" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಇಲ್ಲಿರಲಿ" /></h2>
+                <h2><T en="We build your business website" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರಕ್ಕೆ ವೆಬ್‌ಸೈಟ್ ಮಾಡುತ್ತೇವೆ" /></h2>
                 <p><ReachUs /></p>
               </div>
               <ContactOwner />
@@ -93,6 +94,33 @@ export default function Home() {
               {steps.map((s) => <li key={s.en}><h3><T en={s.en} kn={s.kn} /></h3><p><T en={s.textEn} kn={s.textKn} /></p></li>)}
             </ol>
           </div></div>
+        </section>
+
+        <section id="prices" className="wrap band">
+          <div className="lead">
+            <h2><T en="What it costs" kn="ಎಷ್ಟು ಖರ್ಚಾಗುತ್ತದೆ" /> <Draft /></h2>
+            <p><T en="You see your website before you pay. Pick one, or ask us which suits you." kn="ಹಣ ಕೊಡುವ ಮೊದಲು ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ. ಯಾವುದು ಸರಿ ಎಂದು ನಮ್ಮನ್ನು ಕೇಳಿ." /></p>
+          </div>
+          <div className="plans">
+            {plans.map((p) => (
+              <div className="plan" key={p.en}>
+                <h3><T en={p.en} kn={p.kn} /></h3>
+                <p><strong>{p.price}</strong> <T en={p.perEn} kn={p.perKn} /></p>
+                <ul>{p.items.map((x) => <li key={x.en}><T en={x.en} kn={x.kn} /></li>)}</ul>
+                <HostButton className="btn"><T en="Get started" kn="ಶುರು ಮಾಡಿ" /></HostButton>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="wrap band about">
+          <Photo id="devarayanadurga" alt="" sizes="(max-width: 800px) 92vw, 560px" />
+          <div>
+            <h2><T en="We’re from Tumakuru" kn="ನಾವು ತುಮಕೂರಿನವರು" /> <Draft /></h2>
+            <p><T en="Tumakuru360 is run by Bhargav Engineering. We have 15 years of experience in IT." kn="ತುಮಕೂರು360 ಅನ್ನು ಭಾರ್ಗವ್ ಇಂಜಿನಿಯರಿಂಗ್ ನಡೆಸುತ್ತಿದೆ. ಐಟಿಯಲ್ಲಿ ನಮಗೆ 15 ವರ್ಷಗಳ ಅನುಭವವಿದೆ." /></p>
+            <p><T en="Many good shops here can’t be found online. We want every business in our city, big or small, to have a page its customers can find." kn="ಇಲ್ಲಿನ ಅನೇಕ ಒಳ್ಳೆಯ ಅಂಗಡಿಗಳು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸಿಗುವುದಿಲ್ಲ. ನಮ್ಮ ಊರಿನ ಪ್ರತಿ ವ್ಯಾಪಾರವೂ ಗ್ರಾಹಕರಿಗೆ ಸುಲಭವಾಗಿ ಸಿಗಬೇಕು ಎಂಬುದು ನಮ್ಮ ಆಸೆ." /></p>
+            <p><a href={site.companyUrl}><T en="See our company website" kn="ನಮ್ಮ ಕಂಪನಿಯ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ" /> <span aria-hidden="true">→</span></a></p>
+          </div>
         </section>
       </main>
       <Footer />

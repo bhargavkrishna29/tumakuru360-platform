@@ -32,7 +32,7 @@ export type Business = {
   phone?: string;
 };
 
-export const businesses: Business[] = [
+const all: Business[] = [
   {
     category: 'restaurants',
     slug: 'ruchi-restaurant',
@@ -404,5 +404,8 @@ export const businesses: Business[] = [
     address: 'Sample address, Tumakuru',
   },
 ];
+
+/** A category's samples disappear as soon as it has a real business. */
+export const businesses = all.filter((b) => !b.sample || !all.some((x) => !x.sample && x.category === b.category));
 
 export const inCategory = (slug: string) => businesses.filter((b) => b.category === slug);

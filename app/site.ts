@@ -10,8 +10,11 @@ export const site = {
   email: 'hello@tumakuru360.in',
 
   // Optional WhatsApp number with country code, digits only: '919812345678'.
-  // When filled in, a WhatsApp button appears beside the form button.
+  // When filled in, the WhatsApp buttons open a chat with it.
   whatsapp: '',
+
+  // true while prices, the About text and the WhatsApp number still need the owner's OK. Shows "Draft" labels.
+  draft: true,
 
   company: 'Bhargav Engineering',
   companyUrl: 'https://www.bhargavengineering.com/',

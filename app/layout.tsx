@@ -8,19 +8,20 @@ import { site } from './site';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'Tumakuru360 | Your city. Everything connected.', template: '%s | Tumakuru360' },
-  description: 'Find restaurants, marriage halls, builders, car rentals, clinics and more in Tumakuru, and explore the landmarks around the city.',
+  description: 'Find restaurants, marriage halls, builders, car rentals and more in Tumakuru. Own a business? We build your website and list it here.',
   icons: { icon: '/favicon.svg' },
   openGraph: { type: 'website', siteName: 'Tumakuru360', locale: 'en_IN', images: [{ url: '/photos/og.jpg', width: 1200, height: 630, alt: 'Hills at Devarayanadurga, near Tumakuru' }] },
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#11243b' };
+export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#8fd0ff' }, { media: '(prefers-color-scheme: dark)', color: '#0b0a12' }] };
 
 // Runs before first paint so returning Kannada readers don't see a flash of English.
 const restoreLanguage = `try{if(localStorage.getItem('lang')==='kn'){var r=document.documentElement;r.dataset.lang='kn';r.lang='kn'}}catch(e){}`;
 
-// REVIEW ONLY: two designs in one build. ?look=city or ?look=night picks one, and the choice is remembered.
-const pickLook = `(function(){var d=document.documentElement,k='city';try{k=new URLSearchParams(location.search).get('look')||localStorage.getItem('look')||k;if(k!=='night')k='city';localStorage.setItem('look',k)}catch(e){}d.dataset.look=k})()`;
+// Light mode (city) or dark mode (night): the visitor's choice, otherwise the phone or computer's own setting.
+// Then loads the matching home page picture early. ?look=city or ?look=night also picks one.
+const pickLook = `(function(){var d=document.documentElement,k;try{k=new URLSearchParams(location.search).get('look');if(k)localStorage.setItem('mode',k);k=k||localStorage.getItem('mode')}catch(e){}if(k!=='night'&&k!=='city')k=matchMedia('(prefers-color-scheme: dark)').matches?'night':'city';d.dataset.look=k;if(location.pathname==='/'){var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/video/'+k+(matchMedia('(max-width: 800px), (max-aspect-ratio: 4/5)').matches?'-tall':'')+'.webp';document.head.append(l)}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

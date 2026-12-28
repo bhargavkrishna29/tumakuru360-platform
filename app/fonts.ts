@@ -1,7 +1,8 @@
 import { Anek_Kannada, Archivo, Baloo_Tamma_2, Figtree, Gloock, Lexend, Marcellus, Rozha_One, Tenor_Sans } from 'next/font/google';
 
 // One family for English and Kannada, so both scripts match across the site.
-export const anek = Anek_Kannada({ subsets: ['latin', 'kannada'], axes: ['wdth'], variable: '--font-anek', display: 'swap' });
+// Only the Latin letters are preloaded. The Kannada file is large and would slow the first screen on 3G.
+export const anek = Anek_Kannada({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anek', display: 'swap' });
 
 // Sample sites each have their own lettering. Not preloaded: the browser fetches only what a page uses.
 const baloo = Baloo_Tamma_2({ subsets: ['latin'], variable: '--font-restaurant', preload: false });

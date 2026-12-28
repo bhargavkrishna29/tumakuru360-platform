@@ -4,7 +4,7 @@ A static city directory for Tumakuru. Visitors pick a category block, see the bu
 
 | Route | What it is |
 | --- | --- |
-| `/` | Film (`public/video`), category blocks, landmark blocks, "Host your business here" |
+| `/` | Film (`public/video`), category blocks, landmark blocks, "We build your business website", prices, About us |
 | `/restaurants/` | One page per category (12 of them) |
 | `/restaurants/ruchi-restaurant/` | One page per business |
 | `/directory/` | Search across every business |
@@ -15,9 +15,10 @@ Misspellings such as `/resturants/...` redirect to the right page (`public/_redi
 
 ## Still to do
 
-1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then appear by themselves.
-2. Ask a fluent reader to check the Kannada text.
-3. Replace sample businesses with real ones as they sign up.
+1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then open a chat with it.
+2. Confirm the prices in `app/plans.ts` and the About us text in `app/page.tsx`, then set `draft: false` in `app/site.ts` to remove the Draft labels.
+3. Ask a fluent reader to check the Kannada text.
+4. Add real businesses as they sign up. A category's samples disappear once it has a real one.
 
 ## Add a real business
 
