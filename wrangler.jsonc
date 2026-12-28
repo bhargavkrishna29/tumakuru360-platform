@@ -4,8 +4,12 @@
   "workers_dev": true,
   // Lets Cloudflare build a preview link for every branch except main.
   "previews": {},
+  // Sends the home page films in parts, which Safari needs. Every other file is served without it.
+  "main": "worker.js",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   }

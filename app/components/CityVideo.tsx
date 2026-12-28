@@ -9,12 +9,14 @@ function wantsStill() {
   return Boolean(net?.saveData) || /2g/.test(net?.effectiveType ?? '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** The animated film behind the home page heading. It keeps playing until the visitor presses Pause. */
+/**
+ * The animated film behind the home page heading. It keeps playing until the visitor presses Pause.
+ * Light and dark mode share one player and only its file changes. Safari got stuck when the player itself was replaced.
+ */
 export function CityVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
-  const [look, setLook] = useState('');
 
   const resume = useCallback(() => {
     if (!stopped.current && !document.hidden && video.current?.paused) video.current.play().catch(() => {});
@@ -22,9 +24,15 @@ export function CityVideo() {
 
   useEffect(() => {
     stopped.current = wantsStill();
-    const read = () => { setPlaying(false); setLook(document.documentElement.dataset.look ?? 'city'); };
-    read();
-    addEventListener('modechange', read);
+    const show = () => {
+      if (!video.current) return;
+      const tall = matchMedia('(max-aspect-ratio: 4/5)').matches ? '-tall' : '';
+      setPlaying(false);
+      video.current.src = `/video/${document.documentElement.dataset.look ?? 'city'}${tall}.mp4`;
+      resume();
+    };
+    show();
+    addEventListener('modechange', show);
     // Browsers stop the film when the visitor leaves, and may not restart it on Back or on returning to the tab.
     addEventListener('pageshow', resume);
     document.addEventListener('visibilitychange', resume);
@@ -32,14 +40,13 @@ export function CityVideo() {
     addEventListener('click', resume);
     addEventListener('touchend', resume);
     return () => {
-      removeEventListener('modechange', read);
+      removeEventListener('modechange', show);
       removeEventListener('pageshow', resume);
       document.removeEventListener('visibilitychange', resume);
       removeEventListener('click', resume);
       removeEventListener('touchend', resume);
     };
   }, [resume]);
-  useEffect(() => { if (look) resume(); }, [look, resume]);
 
   const toggle = () => {
     stopped.current = playing;
@@ -49,12 +56,7 @@ export function CityVideo() {
   return (
     <>
       <div className="hero-photo hero-still" />
-      {look && (
-        <video key={look} ref={video} className="hero-photo" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-          <source media="(max-aspect-ratio: 4/5)" src={`/video/${look}-tall.mp4`} type="video/mp4" />
-          <source src={`/video/${look}.mp4`} type="video/mp4" />
-        </video>
-      )}
+      <video ref={video} className="hero-photo" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" className="hero-pause" onClick={(e) => { e.stopPropagation(); toggle(); }} onTouchEnd={(e) => e.stopPropagation()}>
         {playing ? <T en="Pause video" kn="ವಿಡಿಯೋ ನಿಲ್ಲಿಸಿ" /> : <T en="Play video" kn="ವಿಡಿಯೋ ಪ್ಲೇ ಮಾಡಿ" />}
       </button>
