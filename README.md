@@ -17,7 +17,7 @@ Misspellings such as `/resturants/...` redirect to the right page (`public/_redi
 
 "Ask Tumakuru360" answers questions with Google Gemini, using only this site's own data (`worker/knowledge.ts` builds it from the same files as the pages). It leaves sample businesses out. Its rules and the model name are in `worker/ask.ts`.
 
-- **Key:** the secret `GEMINI_API_KEY` in Cloudflare. Preview links need their own copy, because they don't share the live site's settings. Never put the key in a file here.
+- **Key:** the secret `GEMINI_API_KEY` in Cloudflare. Add it under Settings → Variables and secrets, not the similar list under Build. Preview links need their own copy, under Previews Base there, and only previews created afterwards get it. Never put the key in a file here.
 - **Limits:** each visitor can ask about 10 questions a minute. When Google's allowance is used up, the assistant points to search and the form instead.
 - **Trying it on your computer:** put `GEMINI_API_KEY=...` in a file named `.dev.vars`, which git ignores. Then run `npm run build` and `npm run preview`.
 
