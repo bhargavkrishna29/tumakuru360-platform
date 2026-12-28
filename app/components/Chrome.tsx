@@ -3,6 +3,7 @@ import { LangToggle } from './LangToggle';
 import { ModeToggle } from './ModeToggle';
 import { T } from './T';
 import { HostButton } from './HostForm';
+import { Assistant } from './Assistant';
 import { site, whatsappHref } from '../site';
 
 export function Logo() {
@@ -71,6 +72,7 @@ function WhatsAppButton() {
 export function Footer() {
   return (
     <>
+    <Assistant />
     <WhatsAppButton />
     <footer className="foot">
       <div className="wrap">

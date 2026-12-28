@@ -13,6 +13,14 @@ A static city directory for Tumakuru. Visitors pick a category block, see the bu
 
 Misspellings such as `/resturants/...` redirect to the right page (`public/_redirects`).
 
+## The assistant
+
+"Ask Tumakuru360" answers questions with Google Gemini, using only this site's own data (`worker/knowledge.ts` builds it from the same files as the pages). It leaves sample businesses out. Its rules and the model name are in `worker/ask.ts`.
+
+- **Key:** the secret `GEMINI_API_KEY` in Cloudflare. Preview links need their own copy, because they don't share the live site's settings. Never put the key in a file here.
+- **Limits:** each visitor can ask about 10 questions a minute. When Google's allowance is used up, the assistant points to search and the form instead.
+- **Trying it on your computer:** put `GEMINI_API_KEY=...` in a file named `.dev.vars`, which git ignores. Then run `npm run build` and `npm run preview`.
+
 ## Still to do
 
 1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then appear and open a chat with it.
@@ -40,7 +48,7 @@ New category: add a line in `app/categories.ts`. It needs a photo that is alread
 
 Two earlier designs, light island and neon street, are kept in the branch `old-designs`.
 
-`worker.js` sends the films in parts, because Safari stops playing without that and Cloudflare sends static files whole. Only `/video/*` goes through it. The free Cloudflare plan allows 100,000 such requests a day. Past that, visitors see the still picture instead.
+`worker/index.js` sends the films in parts, because Safari stops playing without that and Cloudflare sends static files whole. Only `/video/*` and `/api/*` go through it. The free Cloudflare plan allows 100,000 such requests a day. Past that, visitors see the still picture instead.
 
 ## 1. Run it on an iPad with GitHub Codespaces
 

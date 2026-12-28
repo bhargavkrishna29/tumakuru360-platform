@@ -2,14 +2,18 @@
   "name": "tumakuru360",
   "compatibility_date": "2026-12-07",
   "workers_dev": true,
-  // Lets Cloudflare build a preview link for every branch except main.
-  "previews": {},
-  // Sends the home page films in parts, which Safari needs. Every other file is served without it.
-  "main": "worker.js",
+  // Lets Cloudflare build a preview link for every branch except main. Previews don't share the live site's settings.
+  "previews": {
+    "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "3602", "simple": { "limit": 10, "period": 60 } }]
+  },
+  // Each visitor can ask the assistant this many questions a minute.
+  "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "3601", "simple": { "limit": 10, "period": 60 } }],
+  // Answers the assistant's questions, and sends the home page films in parts, which Safari needs.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
-    "run_worker_first": ["/video/*"],
+    "run_worker_first": ["/video/*", "/api/*"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   }
