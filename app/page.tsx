@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from './components/Link';
 import { businesses, inCategory } from './businesses';
 import { categories } from './categories';
-import { ContactOwner, Draft, Footer, Header, ReachUs } from './components/Chrome';
+import { ContactOwner, Footer, Header, ReachUs } from './components/Chrome';
 import { CityVideo } from './components/CityVideo';
 import { HostButton } from './components/HostForm';
 import { Photo } from './components/Photo';
@@ -103,7 +103,7 @@ export default function Home() {
 
         <section id="prices" className="wrap band">
           <div className="lead">
-            <h2><T en="Try it free first" kn="ಮೊದಲು ಉಚಿತವಾಗಿ ನೋಡಿ" /> <Draft /></h2>
+            <h2><T en="Try it free first" kn="ಮೊದಲು ಉಚಿತವಾಗಿ ನೋಡಿ" /></h2>
             <p><T en="Nothing to pay at the start. Keep it only if you like it." kn="ಆರಂಭದಲ್ಲಿ ಏನೂ ಕೊಡಬೇಕಿಲ್ಲ. ಇಷ್ಟವಾದರೆ ಮಾತ್ರ ಮುಂದುವರಿಸಿ." /></p>
           </div>
           <div className="plans">
@@ -118,13 +118,31 @@ export default function Home() {
           </div>
           <div className="managed">
             <h3><T en="With both, we manage everything" kn="ಎರಡರಲ್ಲೂ ಎಲ್ಲವನ್ನೂ ನಾವೇ ನೋಡಿಕೊಳ್ಳುತ್ತೇವೆ" /></h3>
-            <dl>{managed.map((m) => <div key={m.en}><dt><T en={m.en} kn={m.kn} /></dt><dd><T en={m.textEn} kn={m.textKn} /></dd></div>)}</dl>
+            <dl>
+              {managed.map((m) => (
+                <div key={m.en}>
+                  <dt><T en={m.en} kn={m.kn} /></dt>
+                  <dd>
+                    <T en={m.textEn} kn={m.textKn} />
+                    {m.moreEn && (
+                      <details>
+                        <summary>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7v.5" /></svg>
+                          <T en="Details" kn="ವಿವರ" /><i>: <T en={m.en} kn={m.kn} /></i>
+                        </summary>
+                        <p><T en={m.moreEn} kn={m.moreKn} /></p>
+                      </details>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
         <section id="about" className="wrap band about">
           <div>
-            <h2><T en="Your shop, on every phone" kn="ನಿಮ್ಮ ಅಂಗಡಿ, ಪ್ರತಿ ಫೋನ್‌ನಲ್ಲಿ" /> <Draft /></h2>
+            <h2><T en="Your shop, on every phone" kn="ನಿಮ್ಮ ಅಂಗಡಿ, ಪ್ರತಿ ಫೋನ್‌ನಲ್ಲಿ" /></h2>
             <p><T en="We’re Bhargav Engineering, from Tumakuru, with 15 years of experience in IT. We run Tumakuru360." kn="ನಾವು ತುಮಕೂರಿನವರು. ತುಮಕೂರು360 ಅನ್ನು ಭಾರ್ಗವ್ ಇಂಜಿನಿಯರಿಂಗ್ ನಡೆಸುತ್ತಿದೆ. ಐಟಿಯಲ್ಲಿ ನಮಗೆ 15 ವರ್ಷಗಳ ಅನುಭವವಿದೆ." /></p>
             <p><T en="Many good shops here can’t be found online. We want every business in our city, big or small, to have a page its customers can find." kn="ಇಲ್ಲಿನ ಅನೇಕ ಒಳ್ಳೆಯ ಅಂಗಡಿಗಳು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸಿಗುವುದಿಲ್ಲ. ನಮ್ಮ ಊರಿನ ಪ್ರತಿ ವ್ಯಾಪಾರವೂ ಗ್ರಾಹಕರಿಗೆ ಸುಲಭವಾಗಿ ಸಿಗಬೇಕು ಎಂಬುದು ನಮ್ಮ ಆಸೆ." /></p>
             <p><a href={site.companyUrl}><T en="See our company website" kn="ನಮ್ಮ ಕಂಪನಿಯ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ" /> <span aria-hidden="true">→</span></a></p>

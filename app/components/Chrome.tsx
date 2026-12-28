@@ -57,27 +57,14 @@ export function ContactOwner({ category = '' }: { category?: string }) {
   );
 }
 
-/** Marks text the owner hasn't confirmed yet. Set `draft` to false in site.ts to remove every one. */
-export function Draft() {
-  return site.draft && <small className="draft"><T en="Draft" kn="ಕರಡು" /></small>;
-}
-
 const whatsappIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5Z" /><path fill="currentColor" transform="translate(6.1 6.1) scale(.5)" d="M6.62 10.79a15.1 15.1 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" /></svg>;
 
-/** Floats on every page except the business pages, where a customer would message us instead of the shop. */
+/** Shows once site.ts has the number. On every page except the business pages, where a customer would message us instead of the shop. */
 function WhatsAppButton() {
-  if (site.whatsapp) {
-    return (
-      <a className="wa wa-btn" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want a website for my business.`)}>
-        {whatsappIcon}<span><T en="WhatsApp us" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ" /></span>
-      </a>
-    );
-  }
-  return site.draft && (
-    <details className="wa">
-      <summary className="wa-btn">{whatsappIcon}<span><T en="WhatsApp us" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ" /></span></summary>
-      <p><Draft /> <T en="This will open a WhatsApp chat once the number is added." kn="ಸಂಖ್ಯೆ ಸೇರಿಸಿದ ಮೇಲೆ ಇಲ್ಲಿ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ." /></p>
-    </details>
+  return site.whatsapp && (
+    <a className="wa wa-btn" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want a website for my business.`)}>
+      {whatsappIcon}<span><T en="WhatsApp us" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ" /></span>
+    </a>
   );
 }
 

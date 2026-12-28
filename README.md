@@ -15,10 +15,9 @@ Misspellings such as `/resturants/...` redirect to the right page (`public/_redi
 
 ## Still to do
 
-1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then open a chat with it.
-2. Confirm the prices in `app/plans.ts` and the About us text in `app/page.tsx`, then set `draft: false` in `app/site.ts` to remove the Draft labels.
-3. Ask a fluent reader to check the Kannada text.
-4. Add real businesses as they sign up. A category's samples disappear once it has a real one.
+1. Add your WhatsApp number in `app/site.ts`. The WhatsApp buttons then appear and open a chat with it.
+2. Ask a fluent reader to check the Kannada text.
+3. Add real businesses as they sign up. A category's samples disappear once it has a real one.
 
 ## Add a real business
 

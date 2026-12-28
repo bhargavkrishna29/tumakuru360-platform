@@ -1,4 +1,4 @@
-// The offer on the home page. DRAFT: the prices and the number of free months are suggestions until the owner confirms them.
+// The offer on the home page.
 export const freeMonths = 3;
 
 export const plans = [
@@ -26,9 +26,19 @@ export const plans = [
   },
 ];
 
-/** Included with both plans. */
+/** Included with both plans. `more` opens from the "i" button: keep any extra cost mentioned in `text` too. */
 export const managed = [
-  { en: 'We run it for you', kn: 'ನಿರ್ವಹಣೆ ನಮ್ಮದು', textEn: 'Hosting, updates and changes to your photos and prices.', textKn: 'ಹೋಸ್ಟಿಂಗ್, ಅಪ್‌ಡೇಟ್ ಮತ್ತು ಚಿತ್ರ, ಬೆಲೆಗಳ ಬದಲಾವಣೆ.' },
-  { en: 'Online payments', kn: 'ಆನ್‌ಲೈನ್ ಪಾವತಿ', textEn: 'We set up the payment gateway, so customers can pay by UPI or card. The gateway company’s own fee is separate.', textKn: 'ಗ್ರಾಹಕರು UPI ಅಥವಾ ಕಾರ್ಡ್ ಮೂಲಕ ಪಾವತಿಸಲು ಪೇಮೆಂಟ್ ಗೇಟ್‌ವೇ ಅಳವಡಿಸುತ್ತೇವೆ. ಗೇಟ್‌ವೇ ಕಂಪನಿಯ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕ.' },
+  {
+    en: 'We run it for you', kn: 'ನಿರ್ವಹಣೆ ನಮ್ಮದು',
+    textEn: 'Hosting, updates and 2 changes a month are included.', textKn: 'ಹೋಸ್ಟಿಂಗ್, ಅಪ್‌ಡೇಟ್ ಮತ್ತು ತಿಂಗಳಿಗೆ 2 ಬದಲಾವಣೆಗಳು ಸೇರಿವೆ.',
+    moreEn: 'A change can be new photos, prices, timings or text. New pages or a new design cost extra, and we tell you the price before we start.',
+    moreKn: 'ಹೊಸ ಚಿತ್ರಗಳು, ಬೆಲೆ, ಸಮಯ ಅಥವಾ ಬರಹವನ್ನು ಬದಲಾಯಿಸಿಕೊಡುತ್ತೇವೆ. ಹೊಸ ಪುಟ ಅಥವಾ ಹೊಸ ವಿನ್ಯಾಸಕ್ಕೆ ಹೆಚ್ಚುವರಿ ಶುಲ್ಕವಿದೆ. ಕೆಲಸ ಶುರು ಮಾಡುವ ಮೊದಲೇ ಬೆಲೆ ತಿಳಿಸುತ್ತೇವೆ.',
+  },
+  {
+    en: 'Online payments', kn: 'ಆನ್‌ಲೈನ್ ಪಾವತಿ',
+    textEn: 'We add your UPI QR code for free. Card payments are optional and cost extra.', textKn: 'ನಿಮ್ಮ UPI QR ಕೋಡ್ ಅನ್ನು ಉಚಿತವಾಗಿ ಸೇರಿಸುತ್ತೇವೆ. ಕಾರ್ಡ್ ಪಾವತಿ ಬೇಕಿದ್ದರೆ ಹೆಚ್ಚುವರಿ ಶುಲ್ಕವಿದೆ.',
+    moreEn: 'To take cards, your website needs a payment gateway. We set it up for you and tell you the price before we start. The gateway company’s own fee is separate.',
+    moreKn: 'ಕಾರ್ಡ್ ಪಾವತಿಗೆ ಪೇಮೆಂಟ್ ಗೇಟ್‌ವೇ ಬೇಕು. ಅದನ್ನು ನಾವೇ ಅಳವಡಿಸುತ್ತೇವೆ ಮತ್ತು ಬೆಲೆಯನ್ನು ಮೊದಲೇ ತಿಳಿಸುತ್ತೇವೆ. ಗೇಟ್‌ವೇ ಕಂಪನಿಯ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕ.',
+  },
   { en: 'Support all through', kn: 'ಸದಾ ಬೆಂಬಲ', textEn: 'Call or message us whenever something needs fixing.', textKn: 'ಏನಾದರೂ ಸರಿಪಡಿಸಬೇಕಿದ್ದರೆ ಯಾವಾಗ ಬೇಕಾದರೂ ಸಂಪರ್ಕಿಸಿ.' },
 ];
