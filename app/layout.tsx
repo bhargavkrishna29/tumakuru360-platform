@@ -8,7 +8,7 @@ import { site } from './site';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'Tumakuru360 | Your city. Everything connected.', template: '%s | Tumakuru360' },
-  description: 'Find restaurants, marriage halls, builders, car rentals and more in Tumakuru. Own a business? We build your website and list it here.',
+  description: 'Find restaurants, marriage halls, builders, car rentals and more in Tumakuru. Own a business? We build your page, free to start.',
   icons: { icon: '/favicon.svg' },
   openGraph: { type: 'website', siteName: 'Tumakuru360', locale: 'en_IN', images: [{ url: '/photos/og.jpg', width: 1200, height: 630, alt: 'Hills at Devarayanadurga, near Tumakuru' }] },
   twitter: { card: 'summary_large_image' },

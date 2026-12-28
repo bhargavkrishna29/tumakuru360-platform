@@ -8,7 +8,7 @@ import { HostButton } from './components/HostForm';
 import { Photo } from './components/Photo';
 import { T } from './components/T';
 import { places } from './places';
-import { plans } from './plans';
+import { freeMonths, managed, plans } from './plans';
 import { site } from './site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -39,7 +39,7 @@ export default function Home() {
             <label htmlFor="ask"><T en="Try “dosa” or “plumber”" kn="ಉದಾ: ಹೋಟೆಲ್, ಕಾರು" /></label>
             <button type="submit"><T en="Search" kn="ಹುಡುಕಿ" /></button>
           </form>
-          <p className="own"><T en="Own a business?" kn="ನಿಮ್ಮದು ವ್ಯಾಪಾರವೇ?" /> <Link href="/#list"><T en="We build your website and list it here" kn="ವೆಬ್‌ಸೈಟ್ ಮಾಡಿ ಇಲ್ಲಿ ಸೇರಿಸುತ್ತೇವೆ" /> <span aria-hidden="true">→</span></Link></p>
+          <p className="own"><T en="Own a business?" kn="ನಿಮ್ಮದು ವ್ಯಾಪಾರವೇ?" /> <Link href="/#list"><T en={`We build your page, free for ${freeMonths} months`} kn={`ನಿಮ್ಮ ಪುಟ ಮಾಡುತ್ತೇವೆ, ${freeMonths} ತಿಂಗಳು ಉಚಿತ`} /> <span aria-hidden="true">→</span></Link></p>
         </div>
       </div>
 
@@ -98,26 +98,35 @@ export default function Home() {
 
         <section id="prices" className="wrap band">
           <div className="lead">
-            <h2><T en="What it costs" kn="ಎಷ್ಟು ಖರ್ಚಾಗುತ್ತದೆ" /> <Draft /></h2>
-            <p><T en="You see your website before you pay. Pick one, or ask us which suits you." kn="ಹಣ ಕೊಡುವ ಮೊದಲು ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ. ಯಾವುದು ಸರಿ ಎಂದು ನಮ್ಮನ್ನು ಕೇಳಿ." /></p>
+            <h2><T en="Try it free first" kn="ಮೊದಲು ಉಚಿತವಾಗಿ ನೋಡಿ" /> <Draft /></h2>
+            <p><T en="Nothing to pay at the start. Keep it only if you like it." kn="ಆರಂಭದಲ್ಲಿ ಏನೂ ಕೊಡಬೇಕಿಲ್ಲ. ಇಷ್ಟವಾದರೆ ಮಾತ್ರ ಮುಂದುವರಿಸಿ." /></p>
           </div>
           <div className="plans">
             {plans.map((p) => (
               <div className="plan" key={p.en}>
                 <h3><T en={p.en} kn={p.kn} /></h3>
-                <p><strong>{p.price}</strong> <T en={p.perEn} kn={p.perKn} /></p>
+                <p><strong><T en={p.offerEn} kn={p.offerKn} /></strong> <T en={p.thenEn} kn={p.thenKn} /></p>
                 <ul>{p.items.map((x) => <li key={x.en}><T en={x.en} kn={x.kn} /></li>)}</ul>
-                <HostButton className="btn"><T en="Get started" kn="ಶುರು ಮಾಡಿ" /></HostButton>
+                <HostButton className="btn"><T en={p.buttonEn} kn={p.buttonKn} /></HostButton>
               </div>
             ))}
+          </div>
+          <div className="managed">
+            <h3><T en="With both, we manage everything" kn="ಎರಡರಲ್ಲೂ ಎಲ್ಲವನ್ನೂ ನಾವೇ ನೋಡಿಕೊಳ್ಳುತ್ತೇವೆ" /></h3>
+            <dl>{managed.map((m) => <div key={m.en}><dt><T en={m.en} kn={m.kn} /></dt><dd><T en={m.textEn} kn={m.textKn} /></dd></div>)}</dl>
           </div>
         </section>
 
         <section id="about" className="wrap band about">
-          <Photo id="devarayanadurga" alt="" sizes="(max-width: 800px) 92vw, 560px" />
           <div>
-            <h2><T en="We’re from Tumakuru" kn="ನಾವು ತುಮಕೂರಿನವರು" /> <Draft /></h2>
-            <p><T en="Tumakuru360 is run by Bhargav Engineering. We have 15 years of experience in IT." kn="ತುಮಕೂರು360 ಅನ್ನು ಭಾರ್ಗವ್ ಇಂಜಿನಿಯರಿಂಗ್ ನಡೆಸುತ್ತಿದೆ. ಐಟಿಯಲ್ಲಿ ನಮಗೆ 15 ವರ್ಷಗಳ ಅನುಭವವಿದೆ." /></p>
+            {(['city', 'night'] as const).map((look) => (
+              // eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer
+              <img key={look} className={`for-${look}`} src={`/photos/shop-${look}-1280.webp`} srcSet={`/photos/shop-${look}-640.webp 640w, /photos/shop-${look}-1280.webp 1280w`} sizes="(max-width: 800px) 92vw, 600px" width={1280} height={1052} loading="lazy" decoding="async" alt="A small restaurant in Tumakuru, with a phone beside it showing the restaurant’s own website" />
+            ))}
+          </div>
+          <div>
+            <h2><T en="Your shop, on every phone" kn="ನಿಮ್ಮ ಅಂಗಡಿ, ಪ್ರತಿ ಫೋನ್‌ನಲ್ಲಿ" /> <Draft /></h2>
+            <p><T en="We’re Bhargav Engineering, from Tumakuru, with 15 years of experience in IT. We run Tumakuru360." kn="ನಾವು ತುಮಕೂರಿನವರು. ತುಮಕೂರು360 ಅನ್ನು ಭಾರ್ಗವ್ ಇಂಜಿನಿಯರಿಂಗ್ ನಡೆಸುತ್ತಿದೆ. ಐಟಿಯಲ್ಲಿ ನಮಗೆ 15 ವರ್ಷಗಳ ಅನುಭವವಿದೆ." /></p>
             <p><T en="Many good shops here can’t be found online. We want every business in our city, big or small, to have a page its customers can find." kn="ಇಲ್ಲಿನ ಅನೇಕ ಒಳ್ಳೆಯ ಅಂಗಡಿಗಳು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸಿಗುವುದಿಲ್ಲ. ನಮ್ಮ ಊರಿನ ಪ್ರತಿ ವ್ಯಾಪಾರವೂ ಗ್ರಾಹಕರಿಗೆ ಸುಲಭವಾಗಿ ಸಿಗಬೇಕು ಎಂಬುದು ನಮ್ಮ ಆಸೆ." /></p>
             <p><a href={site.companyUrl}><T en="See our company website" kn="ನಮ್ಮ ಕಂಪನಿಯ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ" /> <span aria-hidden="true">→</span></a></p>
           </div>

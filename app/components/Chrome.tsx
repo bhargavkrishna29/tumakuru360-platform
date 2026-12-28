@@ -46,7 +46,7 @@ export function ReachUs() {
 export function ContactOwner({ category = '' }: { category?: string }) {
   return (
     <div className="actions">
-      <HostButton className="btn" category={category}><T en="Get my website" kn="ನನ್ನ ವೆಬ್‌ಸೈಟ್ ಬೇಕು" /></HostButton>
+      <HostButton className="btn" category={category}><T en="Start free" kn="ಉಚಿತವಾಗಿ ಶುರು ಮಾಡಿ" /></HostButton>
       {site.whatsapp && (
         <a className="btn ghost" target="_blank" rel="noopener" href={whatsappHref(site.whatsapp, `Hello ${site.name}, I want a website for my business.`)}>
           <T en="WhatsApp" kn="ವಾಟ್ಸ್‌ಆ್ಯಪ್" />

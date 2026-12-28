@@ -1,23 +1,34 @@
-// Prices on the home page. DRAFT: these are suggestions until the owner confirms them.
+// The offer on the home page. DRAFT: the prices and the number of free months are suggestions until the owner confirms them.
+export const freeMonths = 3;
+
 export const plans = [
   {
     en: 'A page on Tumakuru360', kn: 'ತುಮಕೂರು360 ನಲ್ಲಿ ಒಂದು ಪುಟ',
-    price: '₹2,999', perEn: 'for the first year, then ₹1,499 a year', perKn: 'ಮೊದಲ ವರ್ಷಕ್ಕೆ, ನಂತರ ವರ್ಷಕ್ಕೆ ₹1,499',
+    offerEn: `Free for ${freeMonths} months`, offerKn: `${freeMonths} ತಿಂಗಳು ಉಚಿತ`,
+    thenEn: 'Then ₹1,499 a year, only if you want to keep it.', thenKn: 'ಮುಂದುವರಿಸಲು ಇಷ್ಟವಿದ್ದರೆ ಮಾತ್ರ, ನಂತರ ವರ್ಷಕ್ಕೆ ₹1,499.',
     items: [
       { en: 'Your own link to share', kn: 'ಹಂಚಿಕೊಳ್ಳಲು ನಿಮ್ಮದೇ ಲಿಂಕ್' },
       { en: 'Photos, prices, timings and map', kn: 'ಚಿತ್ರ, ಬೆಲೆ, ಸಮಯ ಮತ್ತು ನಕ್ಷೆ' },
       { en: 'Call and WhatsApp buttons', kn: 'ಕರೆ ಮತ್ತು ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಬಟನ್' },
-      { en: 'Free changes in the first month', kn: 'ಮೊದಲ ತಿಂಗಳು ಉಚಿತ ಬದಲಾವಣೆ' },
     ],
+    buttonEn: 'Start free', buttonKn: 'ಉಚಿತವಾಗಿ ಶುರು ಮಾಡಿ',
   },
   {
     en: 'Your own website', kn: 'ನಿಮ್ಮದೇ ವೆಬ್‌ಸೈಟ್',
-    price: '₹9,999', perEn: 'to build, then ₹2,999 a year', perKn: 'ತಯಾರಿಗೆ, ನಂತರ ವರ್ಷಕ್ಕೆ ₹2,999',
+    offerEn: 'Free demo first', offerKn: 'ಮೊದಲು ಉಚಿತ ಡೆಮೊ',
+    thenEn: 'If you like it, buy it for ₹9,999, then ₹2,999 a year.', thenKn: 'ಇಷ್ಟವಾದರೆ ₹9,999 ಕ್ಕೆ ಖರೀದಿಸಿ, ನಂತರ ವರ್ಷಕ್ಕೆ ₹2,999.',
     items: [
       { en: 'Your own address, such as yourshop.in', kn: 'ನಿಮ್ಮದೇ ವಿಳಾಸ, ಉದಾ: yourshop.in' },
-      { en: 'Up to 5 pages, designed for you', kn: 'ನಿಮಗಾಗಿ ವಿನ್ಯಾಸ ಮಾಡಿದ 5 ಪುಟಗಳವರೆಗೆ' },
-      { en: 'English and Kannada', kn: 'ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ' },
+      { en: 'Up to 5 pages, in English and Kannada', kn: '5 ಪುಟಗಳವರೆಗೆ, ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ' },
       { en: 'Tumakuru360 page included', kn: 'ತುಮಕೂರು360 ಪುಟವೂ ಸೇರಿದೆ' },
     ],
+    buttonEn: 'Get a free demo', buttonKn: 'ಉಚಿತ ಡೆಮೊ ಪಡೆಯಿರಿ',
   },
+];
+
+/** Included with both plans. */
+export const managed = [
+  { en: 'We run it for you', kn: 'ನಿರ್ವಹಣೆ ನಮ್ಮದು', textEn: 'Hosting, updates and changes to your photos and prices.', textKn: 'ಹೋಸ್ಟಿಂಗ್, ಅಪ್‌ಡೇಟ್ ಮತ್ತು ಚಿತ್ರ, ಬೆಲೆಗಳ ಬದಲಾವಣೆ.' },
+  { en: 'Online payments', kn: 'ಆನ್‌ಲೈನ್ ಪಾವತಿ', textEn: 'We set up the payment gateway, so customers can pay by UPI or card. The gateway company’s own fee is separate.', textKn: 'ಗ್ರಾಹಕರು UPI ಅಥವಾ ಕಾರ್ಡ್ ಮೂಲಕ ಪಾವತಿಸಲು ಪೇಮೆಂಟ್ ಗೇಟ್‌ವೇ ಅಳವಡಿಸುತ್ತೇವೆ. ಗೇಟ್‌ವೇ ಕಂಪನಿಯ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕ.' },
+  { en: 'Support all through', kn: 'ಸದಾ ಬೆಂಬಲ', textEn: 'Call or message us whenever something needs fixing.', textKn: 'ಏನಾದರೂ ಸರಿಪಡಿಸಬೇಕಿದ್ದರೆ ಯಾವಾಗ ಬೇಕಾದರೂ ಸಂಪರ್ಕಿಸಿ.' },
 ];
