@@ -36,7 +36,7 @@ export function checkForm(form: Form): Set<Field> {
   if (category !== OTHER && !categories.some((c) => c.slug === category)) errors.add('category');
   if (category === OTHER && !words(value.otherCategory)) errors.add('otherCategory');
   if (!words(value.ownerName) || /\d/.test(value.ownerName)) errors.add('ownerName');
-  if (value.email.length > 120 || !/^[^\s@,;<>()"]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(value.email) || /^\.|\.\.|\.@/.test(value.email)) errors.add('email');
+  if (value.email && (value.email.length > 120 || !/^[^\s@,;<>()"]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(value.email) || /^\.|\.\.|\.@/.test(value.email))) errors.add('email');
   // Indian numbers have 10 digits after +91. Other countries differ.
   if (!/^\+(91[1-9]\d{9}|(?!91)[1-9]\d{8,13})$/.test(phone) || /(\d)\1{8}/.test(phone)) errors.add('phone');
   if (value.about && !hasLetter(value.about)) errors.add('about');
