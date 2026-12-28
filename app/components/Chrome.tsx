@@ -30,6 +30,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         </nav>
         <ModeToggle />
         <LangToggle />
+        <HostButton className="btn pro cta"><T en="List your business" kn="ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
       </div>
     </header>
   );

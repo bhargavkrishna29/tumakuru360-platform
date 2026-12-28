@@ -22,7 +22,7 @@ export function CityVideo() {
 
   useEffect(() => {
     stopped.current = wantsStill();
-    const read = () => { setPlaying(false); setLook(document.documentElement.dataset.look ?? 'city'); };
+    const read = () => { setPlaying(false); setLook(document.documentElement.dataset.look ?? 'day'); };
     read();
     addEventListener('modechange', read);
     // Browsers stop the film when the visitor leaves, and may not restart it on Back or on returning to the tab.

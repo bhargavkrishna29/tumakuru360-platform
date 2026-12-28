@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from './components/Link';
-import { inCategory } from './businesses';
+import { businesses, inCategory } from './businesses';
 import { categories } from './categories';
 import { ContactOwner, Draft, Footer, Header, ReachUs } from './components/Chrome';
 import { CityVideo } from './components/CityVideo';
@@ -22,7 +22,7 @@ const steps = [
 /** Counts real businesses only. */
 function Count({ slug }: { slug: string }) {
   const n = inCategory(slug).filter((b) => !b.sample).length;
-  return <small>{n ? <T en={`${n} listed`} kn={`${n} ವ್ಯಾಪಾರ`} /> : <T en="Samples for now" kn="ಸದ್ಯಕ್ಕೆ ಮಾದರಿಗಳು" />}</small>;
+  return n ? <small><T en={`${n} listed`} kn={`${n} ವ್ಯಾಪಾರ`} /></small> : <small className="samples"><T en="Samples for now" kn="ಸದ್ಯಕ್ಕೆ ಮಾದರಿಗಳು" /></small>;
 }
 
 export default function Home() {
@@ -48,7 +48,7 @@ export default function Home() {
           <div className="wrap">
             <div className="lead">
               <h2><T en="What do you need today?" kn="ಇಂದು ನಿಮಗೆ ಏನು ಬೇಕು?" /></h2>
-              <p><T en="Open a block to see who’s there, with prices, timings and contact details." kn="ಒಂದು ಚೌಕ ತೆರೆಯಿರಿ. ಬೆಲೆ, ಸಮಯ ಮತ್ತು ಸಂಪರ್ಕ ನೋಡಿ." /></p>
+              <p><T en="Open a block to see who’s there, with prices, timings and contact details." kn="ಒಂದು ಚೌಕ ತೆರೆಯಿರಿ. ಬೆಲೆ, ಸಮಯ ಮತ್ತು ಸಂಪರ್ಕ ನೋಡಿ." />{businesses.some((b) => b.sample) && <span className="pro"> <T en="The pages are samples for now." kn="ಸದ್ಯಕ್ಕೆ ಇರುವುದು ಮಾದರಿ ಪುಟಗಳು." /></span>}</p>
             </div>
             <div className="cats">
               {categories.map((c) => (
@@ -90,6 +90,11 @@ export default function Home() {
               </div>
               <ContactOwner />
             </div>
+            <figure className="pro preview">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer */}
+              <img src="/photos/preview-1400.webp" srcSet="/photos/preview-700.webp 700w, /photos/preview-1400.webp 1400w" sizes="(max-width: 1000px) 92vw, 640px" width={1400} height={960} loading="lazy" decoding="async" alt="A marriage hall’s website on a laptop and a restaurant’s website on a phone" />
+              <figcaption><T en="Sample websites we made" kn="ನಾವು ಮಾಡಿದ ಮಾದರಿ ವೆಬ್‌ಸೈಟ್‌ಗಳು" /></figcaption>
+            </figure>
             <ol className="steps">
               {steps.map((s) => <li key={s.en}><h3><T en={s.en} kn={s.kn} /></h3><p><T en={s.textEn} kn={s.textKn} /></p></li>)}
             </ol>

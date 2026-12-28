@@ -1,13 +1,15 @@
 'use client';
 import { T } from './T';
 
-/** Light mode is the day city, dark mode is the night bazaar. The choice is remembered. */
+const other: Record<string, string> = { day: 'dusk', dusk: 'day', city: 'night', night: 'city' };
+
+/** Light mode is the city by day, dark mode is the same city at dusk. The choice is remembered. */
 export function ModeToggle() {
   const change = () => {
     const root = document.documentElement;
-    const look = root.dataset.look === 'night' ? 'city' : 'night';
+    const look = other[root.dataset.look ?? 'day'];
     root.dataset.look = look;
-    try { localStorage.setItem('mode', look); } catch {}
+    try { localStorage.setItem('mode', look === 'dusk' || look === 'night' ? 'dark' : 'light'); } catch {}
     dispatchEvent(new Event('modechange'));
   };
   return (
