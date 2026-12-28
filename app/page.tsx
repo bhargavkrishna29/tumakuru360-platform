@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from './components/Link';
 import { inCategory } from './businesses';
 import { categories } from './categories';
 import { ContactOwner, Footer, Header, ReachUs } from './components/Chrome';

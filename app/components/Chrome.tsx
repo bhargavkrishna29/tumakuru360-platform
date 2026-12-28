@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from './Link';
 import { LangToggle } from './LangToggle';
 import { T } from './T';
 import { HostButton } from './HostForm';

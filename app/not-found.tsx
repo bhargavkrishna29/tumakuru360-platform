@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from './components/Link';
 import { Footer, Header } from './components/Chrome';
 
 export default function NotFound() {

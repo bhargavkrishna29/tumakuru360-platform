@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from './Link';
 import type { Business } from '../businesses';
 import { Photo } from './Photo';
 import { T } from './T';
