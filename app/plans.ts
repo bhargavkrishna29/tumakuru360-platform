@@ -5,7 +5,7 @@ export const plans = [
   {
     en: 'A page on Tumakuru360', kn: 'ತುಮಕೂರು360 ನಲ್ಲಿ ಒಂದು ಪುಟ',
     offerEn: `Free for ${freeMonths} months`, offerKn: `${freeMonths} ತಿಂಗಳು ಉಚಿತ`,
-    thenEn: 'Then ₹1,499 a year, only if you want to keep it.', thenKn: 'ಮುಂದುವರಿಸಲು ಇಷ್ಟವಿದ್ದರೆ ಮಾತ್ರ, ನಂತರ ವರ್ಷಕ್ಕೆ ₹1,499.',
+    thenEn: 'Then ₹299 a month or ₹2,999 a year, only if you want to keep it.', thenKn: 'ಮುಂದುವರಿಸಲು ಇಷ್ಟವಿದ್ದರೆ ಮಾತ್ರ, ನಂತರ ತಿಂಗಳಿಗೆ ₹299 ಅಥವಾ ವರ್ಷಕ್ಕೆ ₹2,999.',
     items: [
       { en: 'Your own link to share', kn: 'ಹಂಚಿಕೊಳ್ಳಲು ನಿಮ್ಮದೇ ಲಿಂಕ್' },
       { en: 'Photos, prices, timings and map', kn: 'ಚಿತ್ರ, ಬೆಲೆ, ಸಮಯ ಮತ್ತು ನಕ್ಷೆ' },
@@ -16,7 +16,7 @@ export const plans = [
   {
     en: 'Your own website', kn: 'ನಿಮ್ಮದೇ ವೆಬ್‌ಸೈಟ್',
     offerEn: 'Free demo first', offerKn: 'ಮೊದಲು ಉಚಿತ ಡೆಮೊ',
-    thenEn: 'If you like it, buy it for ₹9,999, then ₹2,999 a year.', thenKn: 'ಇಷ್ಟವಾದರೆ ₹9,999 ಕ್ಕೆ ಖರೀದಿಸಿ, ನಂತರ ವರ್ಷಕ್ಕೆ ₹2,999.',
+    thenEn: 'If you like it, buy it for ₹9,999, then ₹500 a month or ₹5,000 a year.', thenKn: 'ಇಷ್ಟವಾದರೆ ₹9,999 ಕ್ಕೆ ಖರೀದಿಸಿ, ನಂತರ ತಿಂಗಳಿಗೆ ₹500 ಅಥವಾ ವರ್ಷಕ್ಕೆ ₹5,000.',
     items: [
       { en: 'Your own address, such as yourshop.in', kn: 'ನಿಮ್ಮದೇ ವಿಳಾಸ, ಉದಾ: yourshop.in' },
       { en: 'Up to 5 pages, in English and Kannada', kn: '5 ಪುಟಗಳವರೆಗೆ, ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ' },
