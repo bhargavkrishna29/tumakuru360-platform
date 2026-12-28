@@ -1,26 +1,50 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { T } from './T';
 
-/** The animated film behind the home page heading. It waits for a tap if the visitor asked for less motion, is saving data or is on 2G or 3G. */
+/** True when the visitor's device asks for less motion or less data. Then the film waits for the Play button. */
+function wantsStill() {
+  const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return Boolean(net?.saveData) || /2g/.test(net?.effectiveType ?? '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** The animated film behind the home page heading. It keeps playing until the visitor presses Pause. */
 export function CityVideo() {
   const video = useRef<HTMLVideoElement>(null);
+  const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [look, setLook] = useState('');
 
+  const resume = useCallback(() => {
+    if (!stopped.current && !document.hidden && video.current?.paused) video.current.play().catch(() => {});
+  }, []);
+
   useEffect(() => {
+    stopped.current = wantsStill();
     const read = () => { setPlaying(false); setLook(document.documentElement.dataset.look ?? 'city'); };
     read();
     addEventListener('modechange', read);
-    return () => removeEventListener('modechange', read);
-  }, []);
-  useEffect(() => {
-    if (!look) return;
-    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const slow = net?.saveData || /2g|3g/.test(net?.effectiveType ?? '');
-    if (!slow && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.current?.play().catch(() => {});
-  }, [look]);
+    // Browsers stop the film when the visitor leaves, and may not restart it on Back or on returning to the tab.
+    addEventListener('pageshow', resume);
+    document.addEventListener('visibilitychange', resume);
+    // Phones in battery saver allow it only after a tap, so the first tap anywhere starts it.
+    addEventListener('click', resume);
+    addEventListener('touchend', resume);
+    return () => {
+      removeEventListener('modechange', read);
+      removeEventListener('pageshow', resume);
+      document.removeEventListener('visibilitychange', resume);
+      removeEventListener('click', resume);
+      removeEventListener('touchend', resume);
+    };
+  }, [resume]);
+  useEffect(() => { if (look) resume(); }, [look, resume]);
+
+  const toggle = () => {
+    stopped.current = playing;
+    if (playing) video.current?.pause(); else resume();
+  };
 
   return (
     <>
@@ -31,7 +55,7 @@ export function CityVideo() {
           <source src={`/video/${look}.mp4`} type="video/mp4" />
         </video>
       )}
-      <button type="button" className="hero-pause" onClick={() => (playing ? video.current?.pause() : video.current?.play())}>
+      <button type="button" className="hero-pause" onClick={(e) => { e.stopPropagation(); toggle(); }} onTouchEnd={(e) => e.stopPropagation()}>
         {playing ? <T en="Pause video" kn="ವಿಡಿಯೋ ನಿಲ್ಲಿಸಿ" /> : <T en="Play video" kn="ವಿಡಿಯೋ ಪ್ಲೇ ಮಾಡಿ" />}
       </button>
     </>
