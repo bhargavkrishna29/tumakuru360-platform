@@ -177,10 +177,22 @@ html[data-look="day"] .host-dialog .btn.dark { border-color: #c2411c; background
     .cat > img { margin-bottom: 10px; }
     .cat strong { font-size: 19px; }
     .hero-copy .own { font-size: 16.5px; }
+    .hero::after { background: linear-gradient(#06222be6, #06222bbf 55%, #06222ba6 80%, #06222b40); }
     .ask { margin-top: 18px; }
     .ask button { padding-inline: 20px; }
     #landmarks .places { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 14px; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: thin; }
     .place, .place:nth-child(n) { flex: 0 0 76vw; height: 380px; scroll-snap-align: start; }
     .wa-btn { border-radius: 99px; }
+  }
+}
+/* Short phone screens: keep the next heading in view, so people know to scroll. */
+@media (max-width: 620px) and (max-height: 740px) {
+  html:is([data-look="day"], [data-look="dusk"]) {
+    .hero { min-height: 0; }
+    .hero-copy { padding-block: 4px 68px; }
+    .hero h1 { font-size: clamp(34px, 9.8vw, 44px); }
+    .hero-copy p { margin-top: 12px; line-height: 1.45; }
+    .ask { margin-top: 14px; }
+    #businesses { padding-top: 26px; }
   }
 }
