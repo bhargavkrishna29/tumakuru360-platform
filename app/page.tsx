@@ -22,7 +22,7 @@ const steps = [
 /** Counts real businesses only. */
 function Count({ slug }: { slug: string }) {
   const n = inCategory(slug).filter((b) => !b.sample).length;
-  return n ? <small><T en={`${n} listed`} kn={`${n} ವ್ಯಾಪಾರ`} /></small> : <small className="samples"><T en="Samples for now" kn="ಸದ್ಯಕ್ಕೆ ಮಾದರಿಗಳು" /></small>;
+  return n > 0 && <small><T en={`${n} listed`} kn={`${n} ವ್ಯಾಪಾರ`} /></small>;
 }
 
 export default function Home() {
@@ -48,7 +48,7 @@ export default function Home() {
           <div className="wrap">
             <div className="lead">
               <h2><T en="What do you need today?" kn="ಇಂದು ನಿಮಗೆ ಏನು ಬೇಕು?" /></h2>
-              <p><T en="Open a block to see who’s there, with prices, timings and contact details." kn="ಒಂದು ಚೌಕ ತೆರೆಯಿರಿ. ಬೆಲೆ, ಸಮಯ ಮತ್ತು ಸಂಪರ್ಕ ನೋಡಿ." />{businesses.some((b) => b.sample) && <span className="pro"> <T en="The pages are samples for now." kn="ಸದ್ಯಕ್ಕೆ ಇರುವುದು ಮಾದರಿ ಪುಟಗಳು." /></span>}</p>
+              <p><T en="Open a block to see who’s there, with prices, timings and contact details." kn="ಒಂದು ಚೌಕ ತೆರೆಯಿರಿ. ಬೆಲೆ, ಸಮಯ ಮತ್ತು ಸಂಪರ್ಕ ನೋಡಿ." />{businesses.some((b) => b.sample) && <> <T en="The pages are samples for now." kn="ಸದ್ಯಕ್ಕೆ ಇರುವುದು ಮಾದರಿ ಪುಟಗಳು." /></>}</p>
             </div>
             <div className="cats">
               {categories.map((c) => (
@@ -90,7 +90,7 @@ export default function Home() {
               </div>
               <ContactOwner />
             </div>
-            <figure className="pro preview">
+            <figure className="preview">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer */}
               <img src="/photos/preview-1400.webp" srcSet="/photos/preview-700.webp 700w, /photos/preview-1400.webp 1400w" sizes="(max-width: 1000px) 92vw, 640px" width={1400} height={960} loading="lazy" decoding="async" alt="A marriage hall’s website on a laptop and a restaurant’s website on a phone" />
               <figcaption><T en="Sample websites we made" kn="ನಾವು ಮಾಡಿದ ಮಾದರಿ ವೆಬ್‌ಸೈಟ್‌ಗಳು" /></figcaption>
@@ -123,12 +123,6 @@ export default function Home() {
         </section>
 
         <section id="about" className="wrap band about">
-          <div>
-            {(['city', 'night'] as const).map((look) => (
-              // eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer
-              <img key={look} className={`for-${look}`} src={`/photos/shop-${look}-1280.webp`} srcSet={`/photos/shop-${look}-640.webp 640w, /photos/shop-${look}-1280.webp 1280w`} sizes="(max-width: 800px) 92vw, 600px" width={1280} height={1052} loading="lazy" decoding="async" alt="A small restaurant in Tumakuru, with a phone beside it showing the restaurant’s own website" />
-            ))}
-          </div>
           <div>
             <h2><T en="Your shop, on every phone" kn="ನಿಮ್ಮ ಅಂಗಡಿ, ಪ್ರತಿ ಫೋನ್‌ನಲ್ಲಿ" /> <Draft /></h2>
             <p><T en="We’re Bhargav Engineering, from Tumakuru, with 15 years of experience in IT. We run Tumakuru360." kn="ನಾವು ತುಮಕೂರಿನವರು. ತುಮಕೂರು360 ಅನ್ನು ಭಾರ್ಗವ್ ಇಂಜಿನಿಯರಿಂಗ್ ನಡೆಸುತ್ತಿದೆ. ಐಟಿಯಲ್ಲಿ ನಮಗೆ 15 ವರ್ಷಗಳ ಅನುಭವವಿದೆ." /></p>

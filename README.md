@@ -36,10 +36,12 @@ New category: add a line in `app/categories.ts`. It needs a photo that is alread
 | --- | --- |
 | Colours of business pages | `.theme-...` in `app/globals.css`; fonts in `app/fonts.ts` |
 | Landmarks | `app/places.ts` |
-| Colours and layout of the main pages | `app/pro.css`. Light mode is `day`, dark mode is `dusk` |
+| Colours and layout of the main pages | `app/looks.css`. Light mode is `day`, dark mode is `dusk` |
 | Home page film | `public/video/day`, `dusk` and their `-tall` versions for phones. Each has a `.mp4` and a `.webp` first picture |
 
-Two earlier designs are still in `app/looks.css`. Add `?look=city` or `?look=night` to the address to see them, and `?look=day` to come back. Once a design is chosen, delete the others with their films and `shop-` pictures.
+Two earlier designs, light island and neon street, are kept in the branch `old-designs`.
+
+`worker.js` sends the films in parts, because Safari stops playing without that and Cloudflare sends static files whole. Only `/video/*` goes through it. The free Cloudflare plan allows 100,000 such requests a day. Past that, visitors see the still picture instead.
 
 ## 1. Run it on an iPad with GitHub Codespaces
 
