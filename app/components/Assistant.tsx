@@ -130,7 +130,7 @@ export function Assistant() {
           <input ref={input} id="bot-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={300} autoComplete="off" enterKeyHint="send" />
           <button type="submit" className="btn" disabled={waiting}><T en="Ask" kn="ಕೇಳಿ" /></button>
         </form>
-        <p className="fine"><T en="Sometimes I may give wrong answers." kn="ಕೆಲವೊಮ್ಮೆ ನನ್ನ ಉತ್ತರ ತಪ್ಪಾಗಿರಬಹುದು." /></p>
+        <p className="fine"><T en="Sometimes I may give wrong answers. Please don’t share personal details." kn="ಕೆಲವೊಮ್ಮೆ ನನ್ನ ಉತ್ತರ ತಪ್ಪಾಗಿರಬಹುದು. ದಯವಿಟ್ಟು ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ." /></p>
       </dialog>
     </>
   );
