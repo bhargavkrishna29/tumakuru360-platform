@@ -334,3 +334,27 @@ html[data-look="day"] .host-dialog .btn.dark { border-color: #c2411c; background
     #businesses { padding-top: 26px; }
   }
 }
+
+/* The "Something new is coming" page fills the screen. */
+.foot.plain .wrap { padding-block: 20px 16px; }
+.top.plain .mode { margin-left: auto; }
+html:is([data-look="day"], [data-look="dusk"]) .soon.hero { min-height: calc(100svh - 62px); }
+.soon > .wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; width: 100%; }
+html:is([data-look="day"], [data-look="dusk"]) .soon.hero .hero-copy { margin: 0; padding-block: 20px 56px; }
+html:is([data-look="day"], [data-look="dusk"]) .soon.hero h1 { max-width: 13ch; font-size: clamp(36px, min(5.2vw, 9svh), 80px); }
+.soon .hero-copy p { text-wrap: balance; }
+.soon .first { margin-top: clamp(24px, 4svh, 40px); }
+html:is([data-look="day"], [data-look="dusk"]) .soon .first h2 { font-size: clamp(21px, 2vw, 28px); letter-spacing: -.01em; line-height: 1.3; }
+.soon .first p { margin-top: 4px; }
+.soon .first .btn { margin-top: 18px; }
+.play-robot { align-self: end; margin: 0 clamp(0px, 5vw, 80px) 84px 0; border-radius: 24px; cursor: pointer; }
+.play-robot .robot { width: clamp(180px, min(20vw, 38svh), 290px); }
+@media (prefers-reduced-motion: no-preference) {
+  .play-robot .robot[data-act=""] .robot-arm.right { animation: robot-hello 7s 1s ease-in-out infinite; }
+}
+@media (max-width: 800px), (max-aspect-ratio: 4/5) {
+  .soon > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; }
+  html:is([data-look="day"], [data-look="dusk"]) .soon.hero .hero-copy { padding-block: 12px 20px; }
+  .play-robot { justify-self: start; margin: 0 0 18px; }
+  .play-robot .robot { width: clamp(96px, 21svh, 260px); }
+}

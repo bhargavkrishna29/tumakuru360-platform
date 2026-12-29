@@ -1,7 +1,16 @@
 // ─────────────────────────────────────────────────────────────
 //  YOUR CONTACT DETAILS: edit this file, then rebuild.
 // ─────────────────────────────────────────────────────────────
+
+// false: tumakuru360.in shows "Something new is coming" and the full site opens at tumakuru360.in/demo.
+// true: the full site is the home page, and search engines may list its pages.
+const launched: boolean = false;
+
 export const site = {
+  launched,
+  // The full home page. Menus and buttons lead here.
+  home: launched ? '/' : '/demo/',
+
   url: 'https://tumakuru360.in',
   domain: 'tumakuru360.in',
   name: 'Tumakuru360',

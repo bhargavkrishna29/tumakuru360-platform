@@ -7,6 +7,7 @@ import { Photo } from '../../components/Photo';
 import { T } from '../../components/T';
 import { photos } from '../../photos';
 import { places } from '../../places';
+import { site } from '../../site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export function generateStaticParams() { return places.map((p) => ({ slug: p.slu
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = places.find((x) => x.slug === slug);
-  return p ? { title: `${p.name}, near Tumakuru`, description: `${p.line} ${p.distance}.`, alternates: { canonical: `/places/${slug}/` } } : {};
+  return p ? { title: `${p.name}, near Tumakuru`, description: `${p.line} ${p.distance}.`, alternates: { canonical: `/places/${slug}/` }, robots: { index: site.launched, follow: true } } : {};
 }
 
 export default async function PlacePage({ params }: Props) {

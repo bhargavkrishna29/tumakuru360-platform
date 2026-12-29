@@ -11,8 +11,8 @@ const real = businesses.filter((b) => !b.sample);
 /** The pages an answer may link to. "form" opens the "List your business" form. */
 export const pages: Record<string, { href: string; en: string; kn: string }> = {
   form: { href: '', en: 'List your business', kn: 'ವ್ಯಾಪಾರ ಸೇರಿಸಿ' },
-  prices: { href: '/#prices', en: 'Prices for businesses', kn: 'ವ್ಯಾಪಾರಿಗಳಿಗೆ ಬೆಲೆ' },
-  landmarks: { href: '/#landmarks', en: 'All landmarks', kn: 'ಎಲ್ಲಾ ತಾಣಗಳು' },
+  prices: { href: `${site.home}#prices`, en: 'Prices for businesses', kn: 'ವ್ಯಾಪಾರಿಗಳಿಗೆ ಬೆಲೆ' },
+  landmarks: { href: `${site.home}#landmarks`, en: 'All landmarks', kn: 'ಎಲ್ಲಾ ತಾಣಗಳು' },
   directory: { href: '/directory/', en: 'All businesses', kn: 'ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು' },
   ...Object.fromEntries(places.map((p) => [p.slug, { href: `/places/${p.slug}/`, en: p.name, kn: p.kn }])),
   ...Object.fromEntries(categories.map((c) => [c.slug, { href: `/${c.slug}/`, en: c.label, kn: c.kn }])),

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: b.intro,
     alternates: { canonical: `/${b.category}/${b.slug}/` },
     // Made-up businesses stay out of search results.
-    robots: { index: !b.sample, follow: true },
+    robots: { index: site.launched && !b.sample, follow: true },
   };
 }
 
@@ -112,10 +112,10 @@ export default async function BusinessPage({ params }: Props) {
   return (
     <>
       <div className="ribbon">
-        <Link href="/" className="home">Tumakuru<b>360</b></Link>
+        <Link href={site.home} className="home">Tumakuru<b>360</b></Link>
         <Link href={`/${c.slug}/`}><span aria-hidden="true">← </span><T en={c.label} kn={c.kn} /></Link>
         {b.sample && <p><T en="Sample page. Not a real business." kn="ಇದು ಮಾದರಿ ಪುಟ. ನಿಜವಾದ ವ್ಯಾಪಾರವಲ್ಲ." /></p>}
-        <Link href="/#list" className="btn"><T en="List yours" kn="ನಿಮ್ಮದನ್ನು ಸೇರಿಸಿ" /></Link>
+        <Link href={`${site.home}#list`} className="btn"><T en="List yours" kn="ನಿಮ್ಮದನ್ನು ಸೇರಿಸಿ" /></Link>
       </div>
 
       <div className={`sample theme-${b.theme} hero-${b.hero}`}>

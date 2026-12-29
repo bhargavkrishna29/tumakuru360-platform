@@ -7,6 +7,7 @@ import { BusinessTile } from '../components/BusinessTile';
 import { ContactOwner, Footer, Header } from '../components/Chrome';
 import { HostButton } from '../components/HostForm';
 import { T } from '../components/T';
+import { site } from '../site';
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${c.label} in Tumakuru: ${c.line.toLowerCase()}. See prices, timings and contact details.`,
     alternates: { canonical: `/${category}/` },
     // Search engines see this page once it has a real business on it.
-    robots: { index: inCategory(category).some((b) => !b.sample), follow: true },
+    robots: { index: site.launched && inCategory(category).some((b) => !b.sample), follow: true },
   };
 }
 

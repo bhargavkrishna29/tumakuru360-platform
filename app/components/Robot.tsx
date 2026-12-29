@@ -1,9 +1,24 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 /** What the robot is doing right now. '' is standing still, blinking. The movements are in looks.css. */
 export type Act = '' | 'wave' | 'spin' | 'jump' | 'dance' | 'think' | 'nod' | 'shake';
+
+const tricks: Act[] = ['spin', 'jump', 'dance', 'wave'];
+
+/** Lets a robot act. perform() plays one act, then it stands still again. trick() plays the next trick each time. */
+export function useActs() {
+  const [act, setAct] = useState<{ name: Act; n: number }>({ name: '', n: 0 });
+  const taps = useRef(0);
+  useEffect(() => {
+    if (!act.name) return;
+    const timer = setTimeout(() => setAct((old) => ({ ...old, name: '' })), 1900);
+    return () => clearTimeout(timer);
+  }, [act]);
+  const perform = (name: Act) => setAct((old) => ({ name, n: old.n + 1 }));
+  return { act, perform, trick: () => perform(tricks[taps.current++ % tricks.length]) };
+}
 
 /** The assistant's robot. Its eyes follow the pointer or a finger. Give it a new key to repeat the same act. */
 export function Robot({ act = '' }: { act?: Act }) {

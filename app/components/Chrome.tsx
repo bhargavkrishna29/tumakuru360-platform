@@ -6,9 +6,9 @@ import { HostButton } from './HostForm';
 import { Assistant } from './Assistant';
 import { site, whatsappHref } from '../site';
 
-export function Logo() {
+export function Logo({ href = site.home }: { href?: string }) {
   return (
-    <Link href="/" className="logo" aria-label="Tumakuru360 home">
+    <Link href={href} className="logo" aria-label="Tumakuru360 home">
       <svg viewBox="0 0 96 96" aria-hidden="true">
         <circle cx="48" cy="48" r="39" fill="none" stroke="#38d4b7" strokeWidth="6" strokeDasharray="210 35" transform="rotate(-55 48 48)" />
         <path fill="#fff" d="M48 22c-15 0-24 11-24 24 0 16 24 34 24 34s24-18 24-34c0-13-9-24-24-24Z" />
@@ -19,19 +19,20 @@ export function Logo() {
   );
 }
 
-export function Header({ overlay = false }: { overlay?: boolean }) {
+/** "plain" leaves out everything that leads into the full site, for pages people see before launch. */
+export function Header({ overlay = false, plain = false }: { overlay?: boolean; plain?: boolean }) {
   return (
-    <header className={overlay ? 'top overlay' : 'top'}>
+    <header className={`top${overlay ? ' overlay' : ''}${plain ? ' plain' : ''}`}>
       <div className="wrap">
-        <Logo />
-        <nav aria-label="Main">
+        <Logo href={plain ? '/' : undefined} />
+        {!plain && <nav aria-label="Main">
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
-          <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
-          <Link href="/#list"><T en="For businesses" kn="ವ್ಯಾಪಾರಿಗಳಿಗೆ" /></Link>
-        </nav>
+          <Link href={`${site.home}#landmarks`}><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
+          <Link href={`${site.home}#list`}><T en="For businesses" kn="ವ್ಯಾಪಾರಿಗಳಿಗೆ" /></Link>
+        </nav>}
         <ModeToggle />
         <LangToggle />
-        <HostButton className="btn cta"><T en="List your business" kn="ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
+        {!plain && <HostButton className="btn cta"><T en="List your business" kn="ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>}
       </div>
     </header>
   );
@@ -69,24 +70,24 @@ function WhatsAppButton() {
   );
 }
 
-export function Footer() {
+export function Footer({ plain = false }: { plain?: boolean }) {
   return (
     <>
-    <Assistant />
+    {!plain && <Assistant />}
     <WhatsAppButton />
-    <footer className="foot">
+    <footer className={plain ? 'foot plain' : 'foot'}>
       <div className="wrap">
-        <div>
+        {!plain && <><div>
           <Logo />
           <p lang="kn">ನಮ್ಮ ಊರು. ನಮ್ಮ ಹೆಮ್ಮೆ.</p>
         </div>
         <nav aria-label="Footer">
           <Link href="/directory/"><T en="All businesses" kn="ಎಲ್ಲಾ ವ್ಯಾಪಾರಗಳು" /></Link>
-          <Link href="/#landmarks"><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
-          <Link href="/#about"><T en="About us" kn="ನಮ್ಮ ಬಗ್ಗೆ" /></Link>
+          <Link href={`${site.home}#landmarks`}><T en="Landmarks" kn="ತಾಣಗಳು" /></Link>
+          <Link href={`${site.home}#about`}><T en="About us" kn="ನಮ್ಮ ಬಗ್ಗೆ" /></Link>
           <Link href="/credits/"><T en="Photo credits" kn="ಚಿತ್ರ ಕೃಪೆ" /></Link>
           <HostButton><T en="Host your business" kn="ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ" /></HostButton>
-        </nav>
+        </nav></>}
         <p className="fine">© 2026 {site.name}. Powered by <a href={site.companyUrl}>{site.company}</a>.</p>
       </div>
     </footer>

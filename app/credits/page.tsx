@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { Footer, Header } from '../components/Chrome';
 import { photos } from '../photos';
+import { site } from '../site';
 
-export const metadata: Metadata = { title: 'Photo credits', alternates: { canonical: '/credits/' } };
+export const metadata: Metadata = { title: 'Photo credits', alternates: { canonical: '/credits/' }, robots: { index: site.launched, follow: true } };
 
 export default function Credits() {
   return (

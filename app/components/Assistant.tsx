@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { HostButton } from './HostForm';
 import Link from './Link';
-import { Robot, type Act } from './Robot';
+import { Robot, useActs } from './Robot';
 import { T } from './T';
+import { site } from '../site';
 
 type PageLink = { id: string; href: string; en: string; kn: string };
 type Status = 'answer' | 'missing' | 'outside' | 'busy' | 'too-fast' | 'off';
@@ -12,7 +13,7 @@ type Exchange = { question: string; status?: Status; text?: string; links?: Page
 
 const listing: PageLink = { id: 'form', href: '', en: 'List your business', kn: 'ವ್ಯಾಪಾರ ಸೇರಿಸಿ' };
 const directory: PageLink = { id: 'directory', href: '/directory/', en: 'Search all businesses', kn: 'ವ್ಯಾಪಾರಗಳನ್ನು ಹುಡುಕಿ' };
-const landmarks: PageLink = { id: 'landmarks', href: '/#landmarks', en: 'All landmarks', kn: 'ಎಲ್ಲಾ ತಾಣಗಳು' };
+const landmarks: PageLink = { id: 'landmarks', href: `${site.home}#landmarks`, en: 'All landmarks', kn: 'ಎಲ್ಲಾ ತಾಣಗಳು' };
 
 /** Fixed replies. The AI never writes these. */
 const fixed: Record<Exclude<Status, 'answer'>, { en: string; kn: string; links: PageLink[] }> = {
@@ -30,9 +31,6 @@ const starters = [
   { en: 'How do I list my shop?', kn: 'ನನ್ನ ಅಂಗಡಿಯನ್ನು ಹೇಗೆ ಸೇರಿಸುವುದು?' },
 ];
 
-/** What the robot does each time someone taps it, in turn. */
-const tricks: Act[] = ['spin', 'jump', 'dance', 'wave'];
-
 /** A chat that answers from this site only. worker/ask.ts does the answering. */
 export function Assistant() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -40,7 +38,7 @@ export function Assistant() {
   const log = useRef<HTMLDivElement>(null);
   const [chat, setChat] = useState<Exchange[]>([]);
   const [text, setText] = useState('');
-  const [act, setAct] = useState<{ name: Act; n: number }>({ name: '', n: 0 });
+  const { act, perform, trick } = useActs();
   const waiting = chat.length > 0 && !chat[chat.length - 1].status;
 
   // Every page loads fresh, so the chat is kept for this tab. Without it, following a link would lose the answer.
@@ -51,15 +49,6 @@ export function Assistant() {
     if (chat.length > 0 && !waiting) try { sessionStorage.setItem('assistant', JSON.stringify(chat.slice(-12))); } catch {}
     log.current?.lastElementChild?.scrollIntoView({ block: 'nearest' });
   }, [chat, waiting]);
-
-  // Each act plays once, then the robot stands still again.
-  const perform = (name: Act) => setAct((old) => ({ name, n: old.n + 1 }));
-  useEffect(() => {
-    if (!act.name) return;
-    const timer = setTimeout(() => setAct((old) => ({ ...old, name: '' })), 1900);
-    return () => clearTimeout(timer);
-  }, [act]);
-  const taps = useRef(0);
 
   const open = () => {
     dialog.current?.showModal();
@@ -100,7 +89,7 @@ export function Assistant() {
       <button type="button" className="bot-open" onClick={open} aria-haspopup="dialog"><Robot /><span className="bot-label"><T en="Ask Tumakuru360" kn="ತುಮಕೂರು360 ಕೇಳಿ" /></span></button>
       <dialog ref={dialog} className="bot" aria-labelledby="bot-title" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         <div className="bot-head">
-          <button type="button" className="bot-play" onClick={() => perform(tricks[taps.current++ % tricks.length])}>
+          <button type="button" className="bot-play" onClick={trick}>
             <Robot key={act.n} act={waiting ? 'think' : act.name} />
             <span className="bot-hidden"><T en="Play with the robot" kn="ರೋಬೋಟ್ ಜೊತೆ ಆಡಿ" /></span>
           </button>

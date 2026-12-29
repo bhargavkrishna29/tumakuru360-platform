@@ -13,6 +13,12 @@ A static city directory for Tumakuru. Visitors pick a category block, see the bu
 
 Misspellings such as `/resturants/...` redirect to the right page (`public/_redirects`).
 
+## Before launch
+
+tumakuru360.in shows "Something new is coming" with the form for shop owners. The full site is ready at `/demo/`, to show to customers. It isn't locked, but search engines are asked to skip it, and nothing on the first page links to it.
+
+**To launch:** set `launched` to `true` in `app/site.ts` and publish. The full site becomes the home page and its real pages can appear in search. `/demo/` keeps working, so shared links don't break.
+
 ## The assistant
 
 "Ask Tumakuru360" answers questions with Google Gemini, using only this site's own data (`worker/knowledge.ts` builds it from the same files as the pages). It leaves sample businesses out. Its rules and the model name are in `worker/ask.ts`.

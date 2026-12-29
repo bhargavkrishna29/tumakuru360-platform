@@ -7,6 +7,7 @@ import { site } from './site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!site.launched) return [{ url: `${site.url}/` }];
   return [
     '/',
     ...places.map((p) => `/places/${p.slug}/`),

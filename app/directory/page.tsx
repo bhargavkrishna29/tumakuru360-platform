@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { businesses } from '../businesses';
 import { Footer, Header } from '../components/Chrome';
 import { T } from '../components/T';
+import { site } from '../site';
 import { Finder } from './Finder';
 
 export const metadata: Metadata = {
   title: 'All businesses in Tumakuru',
   description: 'Search restaurants, marriage halls, builders, car rentals, clinics and more in Tumakuru.',
   alternates: { canonical: '/directory/' },
-  robots: { index: businesses.some((b) => !b.sample), follow: true },
+  robots: { index: site.launched && businesses.some((b) => !b.sample), follow: true },
 };
 
 export default function Directory() {

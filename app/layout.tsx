@@ -21,7 +21,7 @@ const restoreLanguage = `try{if(localStorage.getItem('lang')==='kn'){var r=docum
 
 // Light mode (day) or dark mode (dusk): the visitor's choice, otherwise the phone or computer's own setting.
 // Then loads the matching home page picture early. ?look=day or ?look=dusk also picks one.
-const pickLook = `(function(){var d=document.documentElement,q,m;try{q=new URLSearchParams(location.search).get('look');if(q==='day'||q==='dusk')localStorage.setItem('mode',q==='dusk'?'dark':'light');m=localStorage.getItem('mode')}catch(e){}var k=(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dusk':'day';d.dataset.look=k;if(location.pathname==='/'){var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/video/'+k+(matchMedia('(max-width: 800px), (max-aspect-ratio: 4/5)').matches?'-tall':'')+'.webp';document.head.append(l)}})()`;
+const pickLook = `(function(){var d=document.documentElement,q,m;try{q=new URLSearchParams(location.search).get('look');if(q==='day'||q==='dusk')localStorage.setItem('mode',q==='dusk'?'dark':'light');m=localStorage.getItem('mode')}catch(e){}var k=(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dusk':'day';d.dataset.look=k;if(/^\\/(demo\\/)?$/.test(location.pathname)){var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/video/'+k+(matchMedia('(max-width: 800px), (max-aspect-ratio: 4/5)').matches?'-tall':'')+'.webp';document.head.append(l)}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
