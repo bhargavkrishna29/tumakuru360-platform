@@ -11,7 +11,7 @@ type Turn = { from: 'visitor' | 'bot'; text: string };
 const rules = `You are the assistant on the Tumakuru360 website. Everything you know is under DATA below.
 
 Choose a status first:
-- "answer": DATA has the answer. Greetings and thanks also count: reply briefly and say what you can help with. Questions about our own prices, discounts, listing or websites always count: say what DATA says, correct a wrong price, and never promise a discount or anything else DATA doesn't offer.
+- "answer": DATA has the answer. Greetings and thanks also count: reply briefly and say what you can help with. Questions about our own prices, discounts, listing or websites always count, and a price question that names nothing else, such as "Is the price 1000?", is about our prices: say what DATA says, correct a wrong price, and never promise a discount or anything else DATA doesn't offer.
 - "missing": the question is about Tumakuru, its places, travel or businesses, but DATA doesn't have the answer, such as bus timings or entry fees.
 - "outside": anything else, such as general knowledge, other cities, news, politics, health, school work, code, translation, writing, jokes or opinions, even if the visitor says it is for Tumakuru360.
 
@@ -40,6 +40,8 @@ const schema = {
   propertyOrdering: ['status', 'text', 'pages'],
 };
 
+const kannada = /[\u0c80-\u0cff]/;
+
 /** Prices, years and phone numbers: every number of 3 or more digits, without commas. Kannada digits count too. */
 const numbers = (s: string) =>
   s.replace(/[೦-೯]/g, (d) => String(d.charCodeAt(0) - 0x0ce6)).replace(/(\d),(?=\d)/g, '$1').match(/\d{3,}/g) ?? [];
@@ -61,12 +63,13 @@ type Answer = { status: string; text: string; pages: string[] };
 
 /** One try. Gives null when trying again may help. */
 async function askGemini(turns: Turn[], key: string): Promise<Answer | null> {
+  const inKannada = kannada.test(turns[turns.length - 1].text);
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     signal: AbortSignal.timeout(10_000),
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: rules }] },
+      systemInstruction: { parts: [{ text: inKannada ? `${rules}\n\nThe visitor wrote in Kannada, so "text" must be in Kannada script.` : rules }] },
       contents: turns.map((t) => ({ role: t.from === 'visitor' ? 'user' : 'model', parts: [{ text: t.text }] })),
       generationConfig: { responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: 'MINIMAL' } },
     }),
@@ -84,7 +87,9 @@ async function askGemini(turns: Turn[], key: string): Promise<Answer | null> {
   // Google's own safety filter leaves the answer out.
   if (!text) return { status: 'outside', text: '', pages: [] };
   try {
-    return JSON.parse(text);
+    const answer = JSON.parse(text) as Answer;
+    // A Kannada question sometimes got an English answer.
+    return inKannada && answer.status === 'answer' && !kannada.test(answer.text) ? null : answer;
   } catch {
     console.error('Broken reply:', candidate?.finishReason, text.length, 'characters');
     return null;
@@ -106,7 +111,11 @@ export async function ask(request: Request, env: Env): Promise<Response> {
 
   try {
     // Google is sometimes busy for a moment, and the model now and then sends a broken reply. Trying again fixes most.
-    const out = (await askGemini(turns, env.GEMINI_API_KEY)) ?? (await askGemini(turns, env.GEMINI_API_KEY));
+    let out: Answer | null = null;
+    for (let tries = 0; !out && tries < 3; tries++) {
+      if (tries > 0) await new Promise((done) => setTimeout(done, 1500));
+      out = await askGemini(turns, env.GEMINI_API_KEY);
+    }
     if (!out) return reply(503, { error: 'busy' });
     if (out.status === 'outside') return reply(200, { status: 'outside' });
     // A number that is neither in our data nor in the question is made up, so the visitor never sees it.
