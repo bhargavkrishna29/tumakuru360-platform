@@ -57,6 +57,40 @@ function readTurns(body: unknown): Turn[] | null {
   return ok ? turns : null;
 }
 
+type Answer = { status: string; text: string; pages: string[] };
+
+/** One try. Gives null when trying again may help. */
+async function askGemini(turns: Turn[], key: string): Promise<Answer | null> {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: rules }] },
+      contents: turns.map((t) => ({ role: t.from === 'visitor' ? 'user' : 'model', parts: [{ text: t.text }] })),
+      generationConfig: { responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: 'MINIMAL' } },
+    }),
+  });
+  if (!res.ok) {
+    // Google's message explains a wrong key or a used-up allowance. It never holds the question or the key.
+    const why = `Gemini refused: ${res.status} ${(await res.text()).slice(0, 300)}`;
+    if (res.status < 500) throw new Error(why);
+    console.error(why);
+    return null;
+  }
+  const data = (await res.json()) as { candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[] };
+  const candidate = data.candidates?.[0];
+  const text = candidate?.content?.parts?.map((p) => p.text ?? '').join('');
+  // Google's own safety filter leaves the answer out.
+  if (!text) return { status: 'outside', text: '', pages: [] };
+  try {
+    return JSON.parse(text);
+  } catch {
+    console.error('Broken reply:', candidate?.finishReason, text.length, 'characters');
+    return null;
+  }
+}
+
 export async function ask(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname !== '/api/ask') return reply(404, { error: 'not-found' });
@@ -71,27 +105,9 @@ export async function ask(request: Request, env: Env): Promise<Response> {
   if (!success) return reply(429, { error: 'too-fast' });
 
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      signal: AbortSignal.timeout(15_000),
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: rules }] },
-        contents: turns.map((t) => ({ role: t.from === 'visitor' ? 'user' : 'model', parts: [{ text: t.text }] })),
-        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: 'MINIMAL' } },
-      }),
-    });
-    if (!res.ok) {
-      // Google's message explains a wrong key or a used-up allowance. It never holds the question or the key.
-      console.error('Gemini refused:', res.status, (await res.text()).slice(0, 300));
-      return reply(503, { error: 'busy' });
-    }
-    const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-    const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('');
-    // Google's own safety filter leaves the answer out.
-    if (!text) return reply(200, { status: 'outside' });
-
-    const out = JSON.parse(text) as { status: string; text: string; pages: string[] };
+    // Google is sometimes busy for a moment, and the model now and then sends a broken reply. Trying again fixes most.
+    const out = (await askGemini(turns, env.GEMINI_API_KEY)) ?? (await askGemini(turns, env.GEMINI_API_KEY));
+    if (!out) return reply(503, { error: 'busy' });
     if (out.status === 'outside') return reply(200, { status: 'outside' });
     // A number that is neither in our data nor in the question is made up, so the visitor never sees it.
     const asked = new Set(turns.filter((t) => t.from === 'visitor').flatMap((t) => numbers(t.text)));
@@ -99,7 +115,7 @@ export async function ask(request: Request, env: Env): Promise<Response> {
     const links = [...new Set(out.pages)].filter((p) => Object.hasOwn(pages, p)).slice(0, 3);
     return reply(200, { status: 'answer', text: out.text.trim().slice(0, 1200), links: links.map((p) => ({ id: p, ...pages[p] })) });
   } catch (err) {
-    console.error('Assistant failed:', err instanceof Error ? err.name : 'unknown');
+    console.error('Assistant failed:', err instanceof Error ? err.message : 'unknown');
     return reply(503, { error: 'busy' });
   }
 }
