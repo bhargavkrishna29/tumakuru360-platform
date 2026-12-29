@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { HostButton } from './HostForm';
 import Link from './Link';
+import { Robot, type Act } from './Robot';
 import { T } from './T';
 
 type PageLink = { id: string; href: string; en: string; kn: string };
@@ -29,7 +30,8 @@ const starters = [
   { en: 'How do I list my shop?', kn: 'ನನ್ನ ಅಂಗಡಿಯನ್ನು ಹೇಗೆ ಸೇರಿಸುವುದು?' },
 ];
 
-const icon = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4Z" /><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" /></svg>;
+/** What the robot does each time someone taps it, in turn. */
+const tricks: Act[] = ['spin', 'jump', 'dance', 'wave'];
 
 /** A chat that answers from this site only. worker/ask.ts does the answering. */
 export function Assistant() {
@@ -38,6 +40,7 @@ export function Assistant() {
   const log = useRef<HTMLDivElement>(null);
   const [chat, setChat] = useState<Exchange[]>([]);
   const [text, setText] = useState('');
+  const [act, setAct] = useState<{ name: Act; n: number }>({ name: '', n: 0 });
   const waiting = chat.length > 0 && !chat[chat.length - 1].status;
 
   // Every page loads fresh, so the chat is kept for this tab. Without it, following a link would lose the answer.
@@ -49,8 +52,18 @@ export function Assistant() {
     log.current?.lastElementChild?.scrollIntoView({ block: 'nearest' });
   }, [chat, waiting]);
 
+  // Each act plays once, then the robot stands still again.
+  const perform = (name: Act) => setAct((old) => ({ name, n: old.n + 1 }));
+  useEffect(() => {
+    if (!act.name) return;
+    const timer = setTimeout(() => setAct((old) => ({ ...old, name: '' })), 1900);
+    return () => clearTimeout(timer);
+  }, [act]);
+  const taps = useRef(0);
+
   const open = () => {
     dialog.current?.showModal();
+    perform('wave');
     // On a phone this would open the keyboard over the suggestions.
     if (matchMedia('(hover: hover)').matches) input.current?.focus();
     log.current?.lastElementChild?.scrollIntoView({ block: 'nearest' });
@@ -71,6 +84,7 @@ export function Assistant() {
       else if (data.error === 'too-fast' || data.error === 'off') result = { status: data.error };
     } catch {}
     setChat((old) => [...old.slice(0, -1), { question, ...result }]);
+    perform(result.status === 'answer' ? 'nod' : 'shake');
   }
 
   const showLinks = (links: PageLink[]) => links.length > 0 && (
@@ -83,11 +97,18 @@ export function Assistant() {
 
   return (
     <>
-      <button type="button" className="bot-open" onClick={open} aria-haspopup="dialog">{icon}<span><T en="Ask Tumakuru360" kn="ತುಮಕೂರು360 ಕೇಳಿ" /></span></button>
+      <button type="button" className="bot-open" onClick={open} aria-haspopup="dialog"><Robot /><span className="bot-label"><T en="Ask Tumakuru360" kn="ತುಮಕೂರು360 ಕೇಳಿ" /></span></button>
       <dialog ref={dialog} className="bot" aria-labelledby="bot-title" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         <div className="bot-head">
-          <h2 id="bot-title"><T en="Ask Tumakuru360" kn="ತುಮಕೂರು360 ಕೇಳಿ" /></h2>
-          <button type="button" onClick={() => dialog.current?.close()}><T en="Close" kn="ಮುಚ್ಚಿ" /></button>
+          <button type="button" className="bot-play" onClick={() => perform(tricks[taps.current++ % tricks.length])}>
+            <Robot key={act.n} act={waiting ? 'think' : act.name} />
+            <span className="bot-hidden"><T en="Play with the robot" kn="ರೋಬೋಟ್ ಜೊತೆ ಆಡಿ" /></span>
+          </button>
+          <div>
+            <h2 id="bot-title"><T en="Ask Tumakuru360" kn="ತುಮಕೂರು360 ಕೇಳಿ" /></h2>
+            <p aria-hidden="true"><T en="Tap me, I do tricks!" kn="ನನ್ನನ್ನು ಮುಟ್ಟಿ, ಆಟ ನೋಡಿ!" /></p>
+          </div>
+          <button type="button" className="bot-close" onClick={() => dialog.current?.close()}><T en="Close" kn="ಮುಚ್ಚಿ" /></button>
         </div>
         <div className="bot-log" ref={log} role="log" tabIndex={0} aria-labelledby="bot-title">
           <p><T en="Ask about Tumakuru’s landmarks, the businesses here, or getting your own business online." kn="ತುಮಕೂರಿನ ತಾಣಗಳು, ಇಲ್ಲಿನ ವ್ಯಾಪಾರಗಳು ಅಥವಾ ನಿಮ್ಮ ವ್ಯಾಪಾರವನ್ನು ಆನ್‌ಲೈನ್‌ಗೆ ತರುವ ಬಗ್ಗೆ ಕೇಳಿ." /></p>
@@ -98,7 +119,7 @@ export function Assistant() {
           )}
           {chat.flatMap((x, i) => [
             <p className="mine" key={`q${i}`}>{x.question}</p>,
-            !x.status && <p className="bot-wait" key={`w${i}`}><T en="Looking…" kn="ಹುಡುಕುತ್ತಿದ್ದೇನೆ…" /></p>,
+            !x.status && <p className="bot-wait" key={`w${i}`}><T en="Looking" kn="ಹುಡುಕುತ್ತಿದ್ದೇನೆ" /><i /><i /><i /></p>,
             x.status === 'answer' && <p key={`a${i}`}>{x.text}</p>,
             x.status && x.status !== 'answer' && <p key={`a${i}`}><T en={fixed[x.status].en} kn={fixed[x.status].kn} /></p>,
             x.status && <div key={`l${i}`}>{showLinks(x.status === 'answer' ? x.links ?? [] : fixed[x.status].links)}</div>,
@@ -109,7 +130,7 @@ export function Assistant() {
           <input ref={input} id="bot-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={300} autoComplete="off" enterKeyHint="send" />
           <button type="submit" className="btn" disabled={waiting}><T en="Ask" kn="ಕೇಳಿ" /></button>
         </form>
-        <p className="fine"><T en="Google’s AI answers from this website only, and it can be wrong. Please don’t type personal details." kn="ಗೂಗಲ್ AI ಈ ವೆಬ್‌ಸೈಟ್‌ನ ಮಾಹಿತಿಯಿಂದ ಮಾತ್ರ ಉತ್ತರಿಸುತ್ತದೆ. ತಪ್ಪಾಗಬಹುದು. ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ಬರೆಯಬೇಡಿ." /></p>
+        <p className="fine"><T en="Sometimes I may give wrong answers." kn="ಕೆಲವೊಮ್ಮೆ ನನ್ನ ಉತ್ತರ ತಪ್ಪಾಗಿರಬಹುದು." /></p>
       </dialog>
     </>
   );
